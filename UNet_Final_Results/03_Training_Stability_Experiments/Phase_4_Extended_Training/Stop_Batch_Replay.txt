@@ -1,0 +1,4 @@
+Saved Phase 4 pre-update weights and training batches. GPU RNG was restored before each forward pass. This replay applies no Adam updates.
+Epoch 16 update 4259 | valid foreground 6993 pixels | logged raw 5464.09655 | replay total 5464.09655 | Dice 6.49285051 | CE 10926.0913
+Epoch 16 update 4288 | valid foreground 374 pixels | logged raw 25350.1021 | replay total 25350.1021 | Dice 50708.5074 | CE 14.9481112
+Gradient magnitudes are component norms before the combined objective weights and can overlap or partially cancel. The captured batches establish component contributions for those updates. The initiating cause of activation growth remains open.

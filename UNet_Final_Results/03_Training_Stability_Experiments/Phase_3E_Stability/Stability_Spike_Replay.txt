@@ -1,0 +1,7 @@
+Replay of the first and highest saved spikes per available reference group.
+Same batch, pre-update weights and reset GPU RNG across differentiation variants. GPU replay need not exactly reproduce the original kernel trace/dropout state.
+A | update 1318 | all-negative | reference 0 | acquired 142128 | logged raw 3.169826e+07 | measured combined 3.169826e+07, alternate 2.493504e-09, Dice 6.339652e+07, CE 2.493504e-09
+A | update 1473 | all-negative | reference 0 | acquired 167632 | logged raw 5.657101e+15 | measured combined 5.657101e+15, alternate 2.915712e-11, Dice 1.13142e+16, CE 2.915712e-11
+C | update 366 | all-negative | reference 0 | acquired 135203 | logged raw 14622 | measured combined 14622, alternate 1.516977e-07, Dice 29244, CE 1.516977e-07
+C | update 2182 | all-negative | reference 0 | acquired 148274 | logged raw 2.600506e+16 | measured combined 2.600506e+16, alternate 1.198966e-09, Dice 5.201012e+16, CE 1.198966e-09
+The replay is a mechanism check. The size of a particular component in these recorded batches is not evidence that it initiated all later divergence.

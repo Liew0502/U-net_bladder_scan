@@ -1,0 +1,10 @@
+Archived run: best epoch 2; validation predictions were empty at epochs 3–5.
+Evaluate probability saturation on validation only. Original loss probability floor 1e-07.
+Epoch 2 | bladder probabilities <= floor: 2337/290173; exactly zero: 0; max acquired bladder probability 0.999973536; foreground logit margin [-34.77, 10.54].
+Epoch 5 | bladder probabilities <= floor: 290173/290173; exactly zero: 290173; max acquired bladder probability 0; foreground logit margin [-1.08e+21, -2.288e+20].
+Synthetic saturated false negative: clipped CE 16.1181, logit gradient norm 0; log-domain CE 2000, gradient norm 1.41421.
+The probability floor capped CE and zeroed its gradient below the floor. Log-domain CE keeps the same categorical objective and permits recovery from highly confident errors. The architecture, masks, weights, thresholds and optimizer settings are held fixed.
+
+Unclipped log-domain rerun: mean patient Dice 0.832668 at epoch 4. During epoch 5 the loss reached approximately 5.35e18 on validation and predicted masks were empty. Saved model weights remained finite (maximum about 1.41), but the final-layer Adam first-moment maximum exceeded 2.0e23 and second moments included Inf. These observations establish optimizer overflow without establishing the exact triggering update. A separate guarded run caps the global gradient L2 norm at 1 before Adam. Learning rate, architecture, loss weights, data allocation, batch size and decision threshold are unchanged.
+
+Gradient-capped follow-up: the best (epoch 4) and latest (epoch 5) checkpoints both reopened with finite weights and Adam moments. The run completed all 1,340 updates. The cap was active for 1,089 updates and the largest raw norm was 1.725e10. Mean native-grid validation Dice fell from 0.88463 to 0.72888 between epochs 4 and 5, and validation loss rose from 0.06904 to 3.99940. The guard did not eliminate the instability. Retain epoch 4 for development review and investigate the gradient spikes before extending training.

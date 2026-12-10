@@ -1,0 +1,11 @@
+{
+  "Experiment": "F",
+  "CompletedEpochs": 20,
+  "AppliedUpdates": 5360,
+  "LastAttemptedUpdate": 5360,
+  "BestEpoch": 20,
+  "Outcome": "Planned endpoint reached",
+  "StartEpoch": 11,
+  "Phase4WallSeconds": 40805.2827731,
+  "TotalWallSeconds": 41251.2020073
+}

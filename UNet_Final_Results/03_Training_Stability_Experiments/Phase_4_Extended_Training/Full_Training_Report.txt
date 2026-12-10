@@ -1,0 +1,28 @@
+KIB4027 | PHASE 4 FULL U-NET TRAINING AND VALIDATION
+
+Resumed Experiment B seed 42 from the verified epoch-10 network and Adam state. The Phase 4 extension began at epoch 11.
+Completed 15 total epochs. Applied 4287 Adam updates.
+Stopping reason: Sustained activation growth with elevated raw gradient.
+Training-only time 529.4 seconds in total, including 169.8 seconds in this phase.
+The epoch training sum covers completed epochs. The Phase 4 wall time includes the interrupted epoch.
+Monitored run wall time 712.4 seconds including the earlier pilot, of which 266.4 seconds elapsed in the Phase 4 training loop. Checkpoint verification and final analysis are outside this timing.
+
+Best checkpoint | epoch 10 | Dice 0.94357 +/- 0.03861 | IoU 0.89533 +/- 0.06550 | common loss 0.031812822 | negative-slice FPR 0.06037%.
+Latest completed epoch | epoch 15 | Dice 0.89651 +/- 0.08100 | IoU 0.82080 +/- 0.12687 | common loss 0.047413106 | negative-slice FPR 0.21913%.
+Independent best-checkpoint inference reproduced every saved binary mask exactly on the processed and native grids, all ten patient metrics and common validation loss 0.031812822.
+Best-checkpoint bladder-negative slice rate 0.06037% (4444 false-positive pixels / 7361722 valid pixels across 194 negative slices). 8 negative slices contained a false positive.
+
+VALIDATION CASES
+Patient Dice ranged from 0.84669 to 0.97611 (median 0.95622). Patient IoU ranged from 0.73413 to 0.95333 (median 0.91611).
+Native signed volume error (predicted minus reference) ranged from -5.512 to +5.664 mL. Median absolute error 2.145 mL.
+Across 157 reference-positive axial slices, 2 had an empty thresholded prediction.
+Exact native 6-connected boundary voxel overlap Dice ranged from 0.46880 to 0.85565. This exact-voxel statistic is spacing dependent and accompanies the volumetric metrics.
+The overlay shows the largest disagreement on a positive slice and the largest prediction on a negative slice for each representative case.
+Worst case 001004 | Dice 0.84669, IoU 0.73413, exact boundary Dice 0.46880 | predicted 47.99 mL, reference 42.33 mL | false-positive native voxels 4878, missed native voxels 2046 | missed positive slices 0 | negative slices with false positives 6.
+Typical case 002015 | Dice 0.95603, IoU 0.91576, exact boundary Dice 0.65165 | predicted 67.89 mL, reference 65.79 mL | false-positive native voxels 1994, missed native voxels 945 | missed positive slices 0 | negative slices with false positives 0.
+Best case 002013 | Dice 0.97611, IoU 0.95333, exact boundary Dice 0.85565 | predicted 84.18 mL, reference 82.49 mL | false-positive native voxels 5631, missed native voxels 2277 | missed positive slices 0 | negative slices with false positives 0.
+
+The primary baseline uses the fixed 0.5 threshold with valid-FOV masking and shared native-grid restoration. No anatomical post-processing was used.
+Residual false positives on negative slices provide evidence for an optional separate validation-only component-filtering experiment. Evaluate any removal against missed bladder voxels, preserved volume and patient Dice before considering adoption.
+The selected checkpoint passed independent validation reproduction and is available as the frozen fallback candidate. The attempted extension did not demonstrate long-run stability. Review the numerical report before authorizing Phase 5.
+Architecture, preprocessing, optimizer settings, loss, augmentation and case allocation followed the selected configuration. The continuation audit records random-state and precision details.

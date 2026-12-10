@@ -1,0 +1,65 @@
+{
+  "Inference": {
+    "SelectedArm": "F",
+    "Epoch": 20,
+    "ModelFile": "Final_Selected_UNet_Model.mat",
+    "ModelSHA256": "8a1eaad2b68149d9a60d79aaf9cda276b30180baffc620d740f522979c69abff",
+    "FrozenManifestSHA256": "ccacbc5c7300fc0a7778f520b921010ebfbf53543ec6a23e4909f96104958dad",
+    "InputSize": [
+      256,
+      256,
+      1
+    ],
+    "PreprocessingVariant": "final_1mm_P99p9",
+    "NormalizationPercentiles": [
+      1,
+      99.9
+    ],
+    "BackgroundChannel": 1,
+    "BladderChannel": 2,
+    "BladderLabel": 1,
+    "Threshold": 0.5,
+    "InferenceFunction": "predict with built-in terminal softmax",
+    "UseValidFOV": true,
+    "ReconstructionFunction": "reconstruct_axial_masks",
+    "RestorationFunction": "restore_reference_grid",
+    "AnatomicalPostprocessing": false,
+    "ValidationDice": 0.94647572313792949,
+    "ValidationIoU": 0.90023485201065534,
+    "BuiltInVsExplicitMaxDelta": 2.98023224E-8,
+    "BuiltInVsExplicitRawThresholdDisagreements": 0
+  },
+  "Provenance": {
+    "ModelSHA256": "8a1eaad2b68149d9a60d79aaf9cda276b30180baffc620d740f522979c69abff",
+    "SourceInferenceConfigSHA256": "14608f80078f4aa3703d416ed953b619731beda11a5845533981a45314171917",
+    "TestInferenceConfigSHA256": "92bf6b1940d90665b33dea19a58ab5aa91343d64d3672c2200c0db20efea6a4a",
+    "FrozenSplitManifestSHA256": "ccacbc5c7300fc0a7778f520b921010ebfbf53543ec6a23e4909f96104958dad",
+    "PredictionManifestSHA256": "a971dc677da033d629c68a2be6256b19f661977a58acd72beeb09fa372d76164",
+    "InferenceTimingSHA256": "eb580ecebd10264965d85fce7fd1f0b12c3a990826bf8dbdddd96de342b6d53c"
+  },
+  "Architecture": {
+    "InputSize": [
+      256,
+      256,
+      1
+    ],
+    "EncoderDepth": 4,
+    "InitialFilters": 32,
+    "Parameters": 7.759554E+6
+  },
+  "Training": {
+    "Optimizer": "Adam",
+    "LearningRate": 0.0001,
+    "BatchSize": 4,
+    "GlobalL2Cap": 1,
+    "SelectedTrajectory": "B seed 42 epochs 1–10, F explicit Dice softmax epochs 11–20",
+    "ConditionalLoss": "Foreground: half Dice and half CE; all-negative: CE only"
+  },
+  "TrainingPatients": 30,
+  "TrainingSlices": 1071,
+  "ValidationPatients": 10,
+  "ValidationSlices": 351,
+  "TestPatients": 10,
+  "TestSlices": 372,
+  "FrozenSplitManifestSHA256": "ccacbc5c7300fc0a7778f520b921010ebfbf53543ec6a23e4909f96104958dad"
+}

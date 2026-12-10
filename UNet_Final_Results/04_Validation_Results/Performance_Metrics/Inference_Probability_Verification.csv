@@ -1,0 +1,3 @@
+Experiment,Epoch,MaximumProbabilityDifference,MaximumNormalizationError,RawThresholdDisagreements,ClassProbabilitiesChecked
+E,16,2.980232e-08,1.192093e-07,0,46006272
+F,20,2.980232e-08,1.192093e-07,0,46006272

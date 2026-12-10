@@ -1,0 +1,12 @@
+Loss = 0.5 x foreground soft Dice loss + 0.5 x valid two-class CE.
+Dice uses the sums of m*p*y, m*p and m*y over every valid pixel in each mini-batch. Epsilon 1e-06.
+CE uses both channels and divides by valid pixel count. Log probabilities floored at 1e-07.
+Synthetic ordering, padding invariance, hand-calculated mixed batch and probability/logit gradient checks passed.
+perfect | loss 0.00000000 | probability gradient norm 0.43301266
+incorrect | loss 8.55904770 | probability gradient norm 0.35355327
+empty both | loss 0.00000000 | probability gradient norm 1000000
+empty false positives | loss 0.95814514 | probability gradient norm 0.62500006
+partial | loss 0.40062082 | probability gradient norm 0.68094528
+padding A | loss 0.26134536 | probability gradient norm 0.60043842
+padding B | loss 0.26134536 | probability gradient norm 0.60043842
+mixed batch | loss 0.23826060 | probability gradient norm 0.3827472

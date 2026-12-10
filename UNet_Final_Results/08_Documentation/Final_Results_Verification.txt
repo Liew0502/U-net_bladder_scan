@@ -1,0 +1,8 @@
+30 train / 10 validation / 10 test patients. Verified 1071 / 351 / 372 axial figures (1794 total).
+Verified 50 patient summaries, 50 contact sheets, 20 individual three-plane views and 20 individual 3D figures.
+Verified 50 numerical MAT packages, original-grid overlap and processed-grid slice calculations.
+Frozen split, model, inference configurations, manifest and all 30 frozen test prediction SHA-256 checks match pre-consolidation records.
+All validation and test arrays match their saved source masks. Training inference used the frozen model.
+PNG totals: 1953 new and 53 copied (2006 total), with 143 subfolders. Package storage at inventory pass: 412859807 bytes.
+No anatomical post-processing applied. Dashed contours and padded visual surfaces are display conventions only.
+

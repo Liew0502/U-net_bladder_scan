@@ -1,0 +1,7 @@
+5-epoch pilot | actual batch 4 | all train and validation slices | seed 42 | Adam 0.0001
+Best epoch 2, mean original-grid patient Dice 0.770530. Latest epoch 5. 1340 optimizer updates. Total wall time 149.87 s including validation/checkpoints/plots.
+Training loss is the mean of mini-batch objectives, including any final partial batch. Validation loss pools all valid pixels by summing the Dice/CE sufficient statistics across batches.
+Validation uses predict (inference), channel 2 threshold 0.50, valid FOV, original-grid Dice/IoU and sample SD across ten patients. No anatomical post-processing.
+GPU available snapshots start/end 4.903 / 4.774 GiB. Exact peak unavailable. MATLAB GPU kernels can be nondeterministic despite fixed host and device seeds.
+Last MATLAB warning (blank if none):  
+No held-out test MATs or test references were opened.

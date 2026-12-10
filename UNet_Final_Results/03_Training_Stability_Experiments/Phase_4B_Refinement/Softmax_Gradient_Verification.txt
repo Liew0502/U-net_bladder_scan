@@ -1,0 +1,15 @@
+FP32 CPU and GPU checks. Forward tolerance 3e-7, normalization 2e-7. Gradient tolerance 3e-7 plus 3e-6 times the maximum analytical gradient magnitude.
+Phase 3E measured a built-in softmax backward value near eps(single) at saturated probabilities. This audit checks the resulting loss gradient against the analytical logit derivative.
+GPU 0 | empty | probability delta 0 | normalization error 1.1920929e-07 | explicit analytical gradient max error 2.7238924e-09 | built-in Dice analytical max error 7.0457201e-16
+GPU 0 | mixed | probability delta 0 | normalization error 1.1920929e-07 | explicit analytical gradient max error 2.7238924e-09 | built-in Dice analytical max error 1.1733509e-09
+GPU 0 | tiny | probability delta 0 | normalization error 1.1920929e-07 | explicit analytical gradient max error 2.7238924e-09 | built-in Dice analytical max error 1.8227991e-09
+GPU 0 | extreme-correct | probability delta 0 | normalization error 0 | explicit analytical gradient max error 0 | built-in Dice analytical max error 2.9802315e-08
+GPU 0 | extreme-incorrect | probability delta 0 | normalization error 0 | explicit analytical gradient max error 1.3546511e-09 | built-in Dice analytical max error 1.0837208e-08
+GPU 0 | padding | probability delta 0 | normalization error 1.1920929e-07 | explicit analytical gradient max error 2.7238924e-09 | built-in Dice analytical max error 7.0457201e-16
+GPU 1 | empty | probability delta 2.9802322e-08 | normalization error 1.1920929e-07 | explicit analytical gradient max error 2.7238924e-09 | built-in Dice analytical max error 7.0457201e-16
+GPU 1 | mixed | probability delta 2.9802322e-08 | normalization error 1.1920929e-07 | explicit analytical gradient max error 2.7238924e-09 | built-in Dice analytical max error 1.8227215e-09
+GPU 1 | tiny | probability delta 2.9802322e-08 | normalization error 1.1920929e-07 | explicit analytical gradient max error 2.7238924e-09 | built-in Dice analytical max error 1.8227991e-09
+GPU 1 | extreme-correct | probability delta 0 | normalization error 0 | explicit analytical gradient max error 0 | built-in Dice analytical max error 2.9802315e-08
+GPU 1 | extreme-incorrect | probability delta 0 | normalization error 0 | explicit analytical gradient max error 1.3546511e-09 | built-in Dice analytical max error 1.0837208e-08
+GPU 1 | padding | probability delta 2.9802322e-08 | normalization error 1.1920929e-07 | explicit analytical gradient max error 2.7238924e-09 | built-in Dice analytical max error 7.0457201e-16
+All mathematical and numerical gates passed. Correct saturated gradients vanish. Incorrect saturated logits retain their corrective CE gradient. Padding gradients are zero.

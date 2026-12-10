@@ -1,0 +1,13 @@
+Loss = 0.5 x foreground soft Dice loss + 0.5 x valid two-class CE.
+Dice uses the sums of m*p*y, m*p and m*y over every valid pixel in each mini-batch. Epsilon 1e-06.
+CE uses both channels and divides by valid pixel count. Shifted log-sum-exp on logits implements exact categorical CE and preserves the gradient at saturated mistakes.
+Synthetic ordering, padding invariance, hand-calculated mixed batch and probability/logit gradient checks passed.
+perfect | loss 0.00000006 | probability gradient norm 0.24999994
+incorrect | loss 8.51511955 | probability gradient norm 0.35355327
+empty both | loss 0.00000006 | probability gradient norm 1000000
+empty false positives | loss 0.95814520 | probability gradient norm 1.7361096e-07
+partial | loss 0.40062082 | probability gradient norm 0.30478612
+padding A | loss 0.26134536 | probability gradient norm 0.24805388
+padding B | loss 0.26134536 | probability gradient norm 0.24805388
+mixed batch | loss 0.23826058 | probability gradient norm 0.25272906
+Saturated false-negative check: combined loss 1000.500000, finite logit gradient norm 0.707107.

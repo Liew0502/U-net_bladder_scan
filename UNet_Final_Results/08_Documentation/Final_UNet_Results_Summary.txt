@@ -1,0 +1,15 @@
+KIB4027 | FINAL U-NET RESULTS
+
+Frozen 2D U-Net, Experiment F epoch 20. Training B seed 42 epochs 1–10, followed by F epochs 11–20.
+Validation, n=10: original-grid Dice 0.946476 +/- 0.035251, IoU 0.900235 +/- 0.061290.
+Independent test, n=10: original-grid Dice 0.916811 +/- 0.131494, IoU 0.865867 +/- 0.178664.
+Test sensitivity 0.942967 +/- 0.059520, precision 0.913428 +/- 0.182746, HD95 3.959295 +/- 5.868244 mm.
+Phase 5A test segmentation 4.753214 s total, 0.475321 +/- 0.206056 s per patient.
+Negative and positive slices are all represented. Processed-grid slice metrics and original-grid patient metrics are distinct.
+The missed first-positive slices in 002030 and 002040 each contained that patient's smallest positive reference area. The worst test case 002011 was retained.
+Test physical measurements for 002010 and 002011 use the Phase 2 millimetre convention because their source unit fields are unspecified.
+Training gallery scores describe fitted data. The tiny subset is an implementation check.
+The tiny-subset archive contains the initial measured loss and Dice and the final mask panels. Initial binary mask images were never saved.
+Validation probabilities were not saved by Phase 4B. No validation inference was rerun to supply them.
+No Chan–Vese comparison is included.
+
