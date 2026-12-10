@@ -1,0 +1,11 @@
+{
+  "Experiment": "Phase 4 U-Net",
+  "CompletedEpochs": 15,
+  "AppliedUpdates": 4287,
+  "LastAttemptedUpdate": 4288,
+  "BestEpoch": 10,
+  "Outcome": "Sustained activation growth with elevated raw gradient.",
+  "StartEpoch": 11,
+  "Phase4WallSeconds": 266.4413466,
+  "TotalWallSeconds": 712.3605778
+}
