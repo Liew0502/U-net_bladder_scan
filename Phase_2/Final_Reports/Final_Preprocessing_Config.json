@@ -1,0 +1,37 @@
+{
+  "InputSize": [
+    256,
+    256
+  ],
+  "NominalSpacing_mm": 1,
+  "LowerPercentile": 1,
+  "UpperPercentile": 99.9,
+  "Plane": "native axial",
+  "Orientation": "Closest RAS array axes via permutation/flips; native obliquity retained",
+  "MRIInterpolation": "Bilinear with anti-aliasing for downsampling",
+  "MaskInterpolation": "Direct physical-space nearest neighbour from original reference",
+  "SpacingRule": "Preserve original in-plane cell extent; ceil(FOV / nominal spacing), snap numerical near-integers within 1e-4",
+  "IntensitySupport": "Finite resampled acquired voxels before padding",
+  "Padding": "Centered zeros; odd extra pixel after the acquired region",
+  "MRIType": "single",
+  "MaskType": "logical",
+  "SplitSeed": 42,
+  "SplitCandidates": 4096,
+  "SpatialUnits": "Assume mm only when missing; preserve coded geometry",
+  "ReviewDiceBelow": 0.95,
+  "ReviewAbsVolumeChangeAbove_pct": 5,
+  "ReviewUpperBladderSaturationAbove_pct": 5,
+  "IntensityReviewUpperPercentiles": [
+    99.5,
+    99.9
+  ],
+  "Variant": "final_1mm_P99p9",
+  "FrozenManifestSHA256": "ccacbc5c7300fc0a7778f520b921010ebfbf53543ec6a23e4909f96104958dad",
+  "TestReferenceGrid": "Original NIfTI reference grid",
+  "NormalizationEvidence": "Final_Reports/Final_Normalization_Comparison.csv",
+  "VisualReviewPassed": true,
+  "ReviewedCompressionCases": [
+    "001002",
+    "002003"
+  ]
+}

@@ -1,0 +1,21 @@
+KIB4027 | FINAL PREPROCESSING QUALITY CONTROL
+
+Initial numerical screens: 9/11 passed without flags. All 11 cases cleared quantitative follow-up and visual review.
+Matched-window review found no obvious loss of local boundary discernibility in the flagged cases. The measured drop was consistent with global affine scaling.
+Configuration: native axial, 1 mm nominal in-plane, centered 256 x 256, P1–P99.9.
+Frozen split SHA-256: ccacbc5c7300fc0a7778f520b921010ebfbf53543ec6a23e4909f96104958dad.
+Verified train / validation / test counts: 30 / 10 / 10.
+Preserved axial slices: 1071 / 351 / 372 (1794 total).
+No patient grouping ID appears in multiple splits. This follows the published one-volume-per-patient statement.
+Per-file checks covered matrix size, preserved physical FOV corners and axial geometry, centered padding, valid support, inverse transforms, binary masks, and finite single-precision [0,1] MRI. Test files were reopened to verify that their variable list excludes reference masks.
+Original-grid test reference masks are kept in the isolated evaluation folder. Case-level fidelity and clipping summaries below use development cases only.
+
+Development fidelity (40 cases)
+Round-trip Dice min/median/max: 0.98021 / 1.00000 / 1.00000. IoU: 0.96119 / 1.00000 / 1.00000.
+Processed bladder volume changes: -0.181% to +0.923%.
+Upper/lower bladder clipping maxima: 4.849% / 0.000%.
+Provisional review exceptions (Dice < 0.95, absolute volume change > 5.0%, or bladder clipping above 5.0% at either endpoint):
+  None.
+
+Failed case checks: 0.
+Structural cohort checks passed: 1.

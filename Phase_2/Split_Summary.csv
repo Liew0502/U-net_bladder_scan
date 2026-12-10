@@ -1,0 +1,23 @@
+Category,Level,Train,Validation,Test,Total
+Total,Patients,30,10,10,50
+Trial,1,5,1,1,7
+Trial,2,25,9,9,43
+NativeMatrix,180x180,7,2,2,11
+NativeMatrix,190x190,1,0,0,1
+NativeMatrix,199x199,15,6,6,27
+NativeMatrix,256x256,1,0,0,1
+NativeMatrix,288x288,1,0,0,1
+NativeMatrix,320x320,1,0,0,1
+NativeMatrix,512x512,4,2,2,8
+InPlaneSpacingText_mm,0.391 x 0.391,4,2,2,8
+InPlaneSpacingText_mm,0.625 x 0.625,2,0,0,2
+InPlaneSpacingText_mm,0.781 x 0.781,1,0,0,1
+InPlaneSpacingText_mm,1.000 x 1.000,23,8,8,39
+StoredType,double,5,2,2,9
+StoredType,single,23,8,8,39
+StoredType,uint16,2,0,0,2
+IntensityScale,higher (P99 > 1),7,2,2,11
+IntensityScale,lower (P99 <= 1),23,8,8,39
+ResolutionGroup,<0.99 mm,7,2,2,11
+ResolutionGroup,~1 mm,23,8,8,39
+Total,Native axial slices,1071,351,372,1794

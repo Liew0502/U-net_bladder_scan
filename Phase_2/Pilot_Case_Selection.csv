@@ -1,0 +1,12 @@
+CaseID,Trial,Split,DeliveredProfile,IntensityScale,BladderVolume_mL,SelectionReason
+001001,1,train,trial 1 | 320x320 | 0.625 x 0.625 x 3.600 mm | uint16,higher (P99 > 1),57.9825368642807,closest to profile median bladder volume
+001002,1,train,trial 1 | 180x180 | 1.000 x 1.000 x 2.000 mm | single,lower (P99 <= 1),30.782,closest to profile median bladder volume
+001006,1,train,trial 1 | 288x288 | 0.625 x 0.625 x 3.330 mm | uint16,higher (P99 > 1),69.8896341487765,closest to profile median bladder volume
+002000,2,train,trial 2 | 190x190 | 1.000 x 1.000 x 2.000 mm | single,lower (P99 <= 1),44.382,closest to profile median bladder volume
+002003,2,validation,trial 2 | 199x199 | 1.000 x 1.000 x 2.000 mm | single,lower (P99 <= 1),13.364,smallest development bladder; represents its delivered profile
+002009,2,train,trial 2 | 256x256 | 0.781 x 0.781 x 3.300 mm | double,higher (P99 > 1),64.4611752064,closest to profile median bladder volume
+002013,2,validation,trial 2 | 512x512 | 0.391 x 0.391 x 3.300 mm | double,higher (P99 > 1),82.4924686805112,closest to profile median bladder volume
+002015,2,validation,trial 2 | 199x199 | 1.000 x 1.000 x 2.000 mm | single,lower (P99 <= 1),65.79,closest to development median bladder; represents its delivered profile
+002021,2,train,trial 2 | 180x180 | 1.000 x 1.000 x 2.000 mm | single,lower (P99 <= 1),93.704,closest to profile median bladder volume
+002039,2,train,trial 2 | 199x199 | 1.000 x 1.000 x 2.000 mm | single,lower (P99 <= 1),164.834,largest development bladder; represents its delivered profile
+002043,2,validation,trial 2 | 512x512 | 0.391 x 0.391 x 3.600 mm | double,higher (P99 > 1),59.5024969244332,closest to profile median bladder volume

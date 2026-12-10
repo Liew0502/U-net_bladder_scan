@@ -1,0 +1,27 @@
+KIB4027 | FINAL NORMALIZATION DEVELOPMENT REVIEW
+
+Compared existing P1–P99 MATs and CSV values with P1–P99.9 on the same 11 development cases. The binary masks and acquired geometry matched exactly.
+Saturation counts voxels reaching 0 or 1 inside the bladder. The intensity span is P95 minus P5. Local contrast is the signed difference between the bladder median and the median of a 3–8 mm in-plane acquired annulus, aggregated over bladder-positive slices.
+Provisional review screens: either bladder clipping endpoint above 5.0%, acquired P5–P95 span retention below 80%, local contrast loss above 0.05 and retention below 80%, or contrast sign reversal with baseline magnitude at least 0.05. These are engineering checks for this pilot.
+Candidate upper bladder saturation range 0.000–2.933%; lower 0.000–0.000%.
+Acquired P5–P95 span retention min/median/max 78.75% / 85.15% / 91.82%.
+Maximum absolute local contrast drop 0.0617. Invalid values 0; out-of-range values 0.
+
+Case           Upper clip %       Bladder P5–P95       Local contrast Flags
+001001     0.000 ->   0.000    0.362 ->   0.321    0.453 ->   0.401 
+001002     0.000 ->   0.000    0.327 ->   0.258    0.256 ->   0.202 acquired contrast compression | local contrast loss or reversal
+001006    31.847 ->   2.883    0.288 ->   0.347    0.303 ->   0.272 
+002000     0.000 ->   0.000    0.227 ->   0.188    0.201 ->   0.166 
+002003     0.000 ->   0.000    0.147 ->   0.117    0.188 ->   0.149 acquired contrast compression
+002009     0.010 ->   0.000    0.228 ->   0.210    0.195 ->   0.179 
+002013     0.000 ->   0.000    0.104 ->   0.086    0.101 ->   0.084 
+002015     0.000 ->   0.000    0.149 ->   0.127    0.117 ->   0.100 
+002021    29.301 ->   2.933    0.287 ->   0.348    0.450 ->   0.389 
+002039     0.984 ->   0.093    0.342 ->   0.299    0.291 ->   0.255 
+002043     0.000 ->   0.000    0.122 ->   0.099    0.075 ->   0.061 
+
+Initial numerical screens: 9 of 11 cases passed without flags.
+For flagged compression, the expected scale is the baseline clipping-window width divided by the candidate width. Compare observed contrast, acquired intensity span and annulus IQR against their expected scaled values. A residual at most 0.002 of the full output scale supports uniform scaling rather than a measurable loss of local separation.
+  001002 | span retained 78.75% | predicted scale 0.7875 | residual (local, acquired, annulus) 0.000000, 0.000000, 0.000000 | explained 1.
+  002003 | span retained 79.48% | predicted scale 0.7948 | residual (local, acquired, annulus) 0.000000, 0.000000, 0.000000 | explained 1.
+Numerically eligible for visual approval: 11 of 11. Review the matched-window figures before authorizing final export.

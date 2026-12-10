@@ -1,0 +1,50 @@
+KIB4027 | PHASE 2A AND 2B QUALITY CONTROL
+
+Alignment: 48 pairs passed the Phase 1 0.01 mm threshold. The two reviewed pairs were retained after direct physical-space nearest-neighbour mapping.
+  002014: 0.15103 mm maximal corner separation, 0 changed labels, 0 changed bladder voxels.
+  002016: 0.06343 mm maximal corner separation, 0 changed labels, 0 changed bladder voxels.
+MRI spatial units are unset in the cohort. Millimetres were inferred using the paired headers where coded, concordant grids, plausible pelvic fields of view, and the public release description. No header was rewritten.
+Patient grouping uses distinct release IDs, consistent with the authors’ 589 volumes from 589 patients; public files do not independently link patient identities across trials.
+Split_Manifest.csv fixes the common held-out cohort. Trial codes are from the verified Zenodo linkage.
+  train: 30 cases, 1071 native slices, trials 1/2 = 5/25, finer-spacing cases = 7, higher intensity-scale cases = 7.
+  validation: 10 cases, 351 native slices, trials 1/2 = 1/9, finer-spacing cases = 2, higher intensity-scale cases = 2.
+  test: 10 cases, 372 native slices, trials 1/2 = 1/9, finer-spacing cases = 2, higher intensity-scale cases = 2.
+
+Pilot: 11 development cases (7 training, 4 validation).
+All baseline volumes passed size, dtype, finite value, [0,1] range, valid-FOV, padding, slice count, native through-plane spacing and inverse-affine assertions.
+All original-to-MRI bladder comparisons in the pilot changed 0 voxels in total.
+Effective baseline spacing: 1.000000–1.000000 mm across the two in-plane axes. Invalid acquired voxels: 0.
+Round-trip Dice min/median/max = 0.98448 / 1.00000 / 1.00000. IoU min/median/max = 0.96944 / 1.00000 / 1.00000.
+Processed bladder volume change range: -0.181% to +0.017%. Upper bladder saturation: 0.000% to 31.847%. Lower: 0.000% to 0.000%.
+Dice and IoU compare masks before and after spatial preprocessing and restoration. These scores measure preprocessing round-trip fidelity.
+Anatomical detail evidence: original-grid contour comparisons and voxel differences in the pilot PNGs, with volume and overlap statistics per case.
+
+Review triggers (pilot heuristics): Dice < 0.95, absolute processed volume change > 5.0%, or upper bladder saturation > 5.0%.
+Case    Split           Dice      IoU    Volume %  Upper clip   Changed
+001001  train        0.98448  0.96944      +0.017       0.000      1280
+001002  train        1.00000  1.00000      +0.000       0.000         0
+001006  train        0.98752  0.97534      -0.181      31.847      1341
+002000  train        1.00000  1.00000      -0.000       0.000         0
+002003  validation   1.00000  1.00000      -0.000       0.000         0
+002009  train        0.99046  0.98111      -0.142       0.010       610
+002013  validation   0.98983  0.97986      +0.017       0.000      3334
+002015  validation   1.00000  1.00000      +0.000       0.000         0
+002021  train        1.00000  1.00000      +0.000      29.301         0
+002039  train        1.00000  1.00000      -0.000       0.984         0
+002043  validation   0.98631  0.97298      -0.039       0.000      2967
+
+Development-only alternatives
+001006 | alternative_1mm_P99p5: Dice 0.98752 to 0.98752; volume change -0.18% to -0.18%; upper bladder saturation 31.85% to 16.94%.
+  Normalized P5-to-P95 span: acquired MRI 0.807 to 0.770, bladder 0.288 to 0.320.
+001006 | alternative_1mm_P99p9: Dice 0.98752 to 0.98752; volume change -0.18% to -0.18%; upper bladder saturation 31.85% to 2.88%.
+  Normalized P5-to-P95 span: acquired MRI 0.807 to 0.723, bladder 0.288 to 0.347.
+002021 | alternative_1mm_P99p5: Dice 1.00000 to 1.00000; volume change +0.00% to +0.00%; upper bladder saturation 29.30% to 14.75%.
+  Normalized P5-to-P95 span: acquired MRI 0.739 to 0.697, bladder 0.287 to 0.327.
+002021 | alternative_1mm_P99p9: Dice 1.00000 to 1.00000; volume change +0.00% to +0.00%; upper bladder saturation 29.30% to 2.93%.
+  Normalized P5-to-P95 span: acquired MRI 0.739 to 0.638, bladder 0.287 to 0.348.
+Saved MATs and pilot figures illustrate the 1 mm P1–P99 baseline. Intensity review figures and metrics show the alternatives.
+Synthetic tests cover affine translation, orientation flips, odd padding, boundary voxels, downsampling and prediction restoration. Saved pilot files were reopened and their slices reconstructed.
+The pilot accessed only training and validation MRI/reference volumes. The Phase 2A alignment audit was limited to the two flagged geometries before splitting.
+The 1 mm grid cleared the spatial review screens on all pilot cases. Retain it as the shared spatial candidate.
+P99.9 brought both flagged development cases below the saturation review threshold. Consider it as the shared upper clipping candidate. The comparison covers the flagged cases.
+Review pilot figures and variant comparisons before selecting the shared Phase 2C configuration.
