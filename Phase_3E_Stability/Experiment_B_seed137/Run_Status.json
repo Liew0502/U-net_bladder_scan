@@ -1,0 +1,9 @@
+{
+  "Experiment": "B_seed137",
+  "CompletedEpochs": 10,
+  "AppliedUpdates": 2680,
+  "LastAttemptedUpdate": 2680,
+  "BestEpoch": 10,
+  "Outcome": "completed",
+  "WallSeconds": 450.1692237
+}
