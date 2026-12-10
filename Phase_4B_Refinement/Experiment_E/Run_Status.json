@@ -1,0 +1,11 @@
+{
+  "Experiment": "E",
+  "CompletedEpochs": 16,
+  "AppliedUpdates": 4445,
+  "LastAttemptedUpdate": 4446,
+  "BestEpoch": 16,
+  "Outcome": "Sustained activation growth with elevated raw gradient.",
+  "StartEpoch": 11,
+  "Phase4WallSeconds": 803.1004457,
+  "TotalWallSeconds": 1249.0196705
+}
