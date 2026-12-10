@@ -1,0 +1,32 @@
+KIB4027 | CANDIDATE PREPROCESSING FOR PHASE 2 REVIEW
+
+MEASURED
+50 readable MRI volumes, 48 verified image/mask grids with label 1.
+Available label 1 masks: 50. Missing masks: 0. Paired grids above 0.01 mm tolerance: 2.
+Acquisition-axis inference: 50/50 axial. In-plane spacing 0.391 to 1.000 mm. Through-plane 2.000 to 3.600 mm.
+Largest in-plane FOV: 200.0 mm. Median anisotropy ratio: 2.00.
+Axial slices across all MRIs: 1794, mean 35.88 per scan. Axial slices with a bladder reference: 1794.
+Axial slices passing the strict grid check: 1722.
+Whole-scan zeros range from 7.01e-05% to 2.77%. Nonzero P99 ranges from 0.485 to 1.35e+03.
+Any 30 cases passing the strict grid check: estimated 1076 slices (30 x mean); possible total 973–1181 before stratification.
+Expected positive/negative slices for those 30 using cohort averages: approximately 458/619.
+Any 30 cases with a reference, pending grid review: estimated 1076 slices (30 x mean); possible total 973–1181 before stratification.
+
+RECOMMENDATIONS FOR REVIEW
+Use 2D native axial slices for both baselines if the reported geometry supports it. Preserve through-plane spacing and original geometry.
+For consistent physical scale, pilot a common 1.0 mm in-plane grid. This preserves native 1 mm cases and downsamples finer scans.
+Check 0.8 mm in-plane as a sensitivity setting on development cases, particularly for small bladder contours.
+At 1.0 mm/pixel, 256 x 256 nominal coverage is 256.0 mm and fits 50/50 existing in-plane FOVs without cropping (0.01 mm tolerance).
+At 0.8 mm/pixel, 256 x 256 nominal coverage is 204.8 mm and fits 50/50 existing in-plane FOVs without cropping (0.01 mm tolerance).
+At 1.0 mm, resize only through the physical in-plane resampling, then center-pad smaller fields. Record transforms and pad widths.
+If a finer grid would clip a scan, prefer a larger canvas divisible by the network stride or use an image-only crop with coverage checks.
+Use anti-aliased linear downsampling for MRI and nearest-neighbor for label masks. Return predictions to the reference MRI grid for scoring.
+Compare per-volume P1–P99 clipping and [0,1] scaling on a reproducible MRI-only support region with robust median/IQR scaling.
+Keep valid nonzero MRI signal. Inspect nonzero corner background and apparent padding before setting the support rule.
+Begin without denoising or bias-field correction. Consider either only if review of development scans shows a recurring artifact and a validation comparison supports the added step. Histogram spread alone does not diagnose bias fields or noise.
+The case count supports a 30/10/10 patient-level split once the group agrees on the flagged grid discrepancies.
+No split IDs are assigned in Phase 1.
+Review the grid discrepancies and boundary contacts before freezing inclusion rules. Preserve original labels and document any adopted alignment tolerance.
+GPU starting point for Phase 2: 256 x 256 grayscale single-precision inputs, 3 or 4 downsampling levels, 16–32 initial filters, minibatch 2–4.
+Each raw single-precision input slice is 0.25 MiB. Training memory is dominated by feature maps, gradients and optimizer state. Confirm headroom with a small pilot in Phase 2.
+Read slices on demand if host memory is tight. Augment image and mask together on training cases only. Keep label 1 and background examples.
