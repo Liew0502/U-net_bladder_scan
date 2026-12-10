@@ -1,0 +1,6 @@
+Verified ten processed masks, ten original-grid masks, ten probability volumes and 372 slices.
+A full second predict pass reproduced all binary masks exactly on both grids. Maximum probability repeat difference 0.
+Two-channel finite probability range and normalization, binary masks, zero padding and reopened grid metadata checks passed.
+Original-grid size and affine were verified against the Phase 2 metadata. No held-out reference masks or raw annotations were accessed.
+Empty predictions retained: processed 0, original grid 0.
+

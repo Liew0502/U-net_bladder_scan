@@ -1,0 +1,16 @@
+KIB4027 | PHASE 5A INDEPENDENT U-NET TEST INFERENCE
+
+Frozen Experiment F epoch 20. 10 patients, 372 native axial slices. Batch size 4 on NVIDIA GeForce RTX 3060 Laptop GPU (6.00 GiB).
+MATLAB 24.2.0.2863752 (R2024b) Update 5. CPU AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD.
+Empty binary volumes retained: processed 0, original grid 0. Repeated inference matched all binary masks on both grids.
+
+Model MAT load 3.8171 s, model GPU transfer 0.1774 s, synthetic warm-up 2.2943 s.
+MRI loading 0.6269 s, synchronized network inference 2.1132 s, GPU batch transfers 0.2279 s.
+Threshold and reconstruction 0.0970 s, original-grid restoration 1.4656 s.
+Primary segmentation pipeline 4.7532 s for ten patients, mean 0.4753 s/patient. Including model load and transfer 8.7477 s, before warm-up.
+Separate file export 2.3904 s, artifact reopening and checksums 0.9422 s, repeat verification pass 3.3970 s.
+
+The primary pipeline sums first-pass MRI load and per-case segmentation wall time, excluding warm-up, audits, repeat passes and exports. Network timing synchronizes the GPU before and after predict and reports transfers separately.
+The fixed >=0.5 rule, valid-FOV support and shared restoration were used for every axial slice. Inference used MRI and stored affine metadata only. No held-out labels were accessed and no reference-dependent scores were calculated.
+Prediction file and provenance SHA-256 digests are frozen in Frozen_Test_Prediction_Manifest.csv. Stop for review before Phase 5B.
+

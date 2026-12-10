@@ -1,0 +1,16 @@
+Verified model SHA-256 8a1eaad2b68149d9a60d79aaf9cda276b30180baffc620d740f522979c69abff
+Verified byte-identical Experiment F epoch-20 checkpoint and initialized 2D U-Net architecture.
+Verified frozen inference config SHA-256 14608f80078f4aa3703d416ed953b619731beda11a5845533981a45314171917
+Verified frozen split SHA-256 ccacbc5c7300fc0a7778f520b921010ebfbf53543ec6a23e4909f96104958dad
+Ten unique zero-padded test IDs, 372 axial slices and disjoint patient groups.
+001005 | 36 native axial slices | 1166400 valid pixels | canonical order and geometry verified | seven allow-listed MRI-only variables.
+002010 | 33 native axial slices | 1320000 valid pixels | canonical order and geometry verified | seven allow-listed MRI-only variables.
+002011 | 25 native axial slices | 1000000 valid pixels | canonical order and geometry verified | seven allow-listed MRI-only variables.
+002018 | 45 native axial slices | 1782045 valid pixels | canonical order and geometry verified | seven allow-listed MRI-only variables.
+002020 | 46 native axial slices | 1821646 valid pixels | canonical order and geometry verified | seven allow-listed MRI-only variables.
+002029 | 36 native axial slices | 1425636 valid pixels | canonical order and geometry verified | seven allow-listed MRI-only variables.
+002030 | 36 native axial slices | 1425636 valid pixels | canonical order and geometry verified | seven allow-listed MRI-only variables.
+002034 | 43 native axial slices | 1393200 valid pixels | canonical order and geometry verified | seven allow-listed MRI-only variables.
+002040 | 36 native axial slices | 1425636 valid pixels | canonical order and geometry verified | seven allow-listed MRI-only variables.
+002041 | 36 native axial slices | 1425636 valid pixels | canonical order and geometry verified | seven allow-listed MRI-only variables.
+Only the MRI-only Test directory was listed or opened. Held-out reference files and raw annotations were outside the run.
