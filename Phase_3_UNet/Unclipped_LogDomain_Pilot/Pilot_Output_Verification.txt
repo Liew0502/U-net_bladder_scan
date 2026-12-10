@@ -1,0 +1,3 @@
+Verified frozen allocation and unchanged Phase 2 manifest bytes relative to Phase 3 start.
+Verified 5 epochs, 1340 Adam updates, and all native-grid Dice and IoU values from 50 saved validation predictions and native references.
+Verified CPU-portable best (epoch 4) and latest (epoch 5) checkpoints with optimizer state and RNG metadata. No held-out references or test inferences were accessed.
