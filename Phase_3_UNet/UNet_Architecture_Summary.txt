@@ -1,0 +1,138 @@
+MATLAB unet | input 256x256x1 | no input normalization | encoder depth 4 | initial filters 32
+Encoder stages: 256x256x32, 128x128x64, 64x64x128, 32x32x256; bridge 16x16x512.
+Decoder stages: 32x32x256, 64x64x128, 128x128x64, 256x256x32. Skip connections concatenate encoder features.
+Two 3x3 convolutions with ReLU per block, 2x2 max pool and transposed-convolution upsampling; installed MATLAB dropout layers listed below.
+Random initialization uses the layer initializers below. One terminal two-channel softmax. Background then bladder.
+Learnable parameters: 7759554. Dummy output 256x256x2. Maximum channel probability sum error 0.
+
+01 | encoderImageInputLayer | nnet.cnn.layer.ImageInputLayer
+02 | Encoder-Stage-1-Conv-1 | nnet.cnn.layer.Convolution2DLayer | 32 filters | kernel [3 3] | weights he | bias zeros
+03 | Encoder-Stage-1-ReLU-1 | nnet.cnn.layer.ReLULayer
+04 | Encoder-Stage-1-Conv-2 | nnet.cnn.layer.Convolution2DLayer | 32 filters | kernel [3 3] | weights he | bias zeros
+05 | Encoder-Stage-1-ReLU-2 | nnet.cnn.layer.ReLULayer
+06 | Encoder-Stage-1-MaxPool | nnet.cnn.layer.MaxPooling2DLayer
+07 | Encoder-Stage-2-Conv-1 | nnet.cnn.layer.Convolution2DLayer | 64 filters | kernel [3 3] | weights he | bias zeros
+08 | Encoder-Stage-2-ReLU-1 | nnet.cnn.layer.ReLULayer
+09 | Encoder-Stage-2-Conv-2 | nnet.cnn.layer.Convolution2DLayer | 64 filters | kernel [3 3] | weights he | bias zeros
+10 | Encoder-Stage-2-ReLU-2 | nnet.cnn.layer.ReLULayer
+11 | Encoder-Stage-2-MaxPool | nnet.cnn.layer.MaxPooling2DLayer
+12 | Encoder-Stage-3-Conv-1 | nnet.cnn.layer.Convolution2DLayer | 128 filters | kernel [3 3] | weights he | bias zeros
+13 | Encoder-Stage-3-ReLU-1 | nnet.cnn.layer.ReLULayer
+14 | Encoder-Stage-3-Conv-2 | nnet.cnn.layer.Convolution2DLayer | 128 filters | kernel [3 3] | weights he | bias zeros
+15 | Encoder-Stage-3-ReLU-2 | nnet.cnn.layer.ReLULayer
+16 | Encoder-Stage-3-MaxPool | nnet.cnn.layer.MaxPooling2DLayer
+17 | Encoder-Stage-4-Conv-1 | nnet.cnn.layer.Convolution2DLayer | 256 filters | kernel [3 3] | weights he | bias zeros
+18 | Encoder-Stage-4-ReLU-1 | nnet.cnn.layer.ReLULayer
+19 | Encoder-Stage-4-Conv-2 | nnet.cnn.layer.Convolution2DLayer | 256 filters | kernel [3 3] | weights he | bias zeros
+20 | Encoder-Stage-4-ReLU-2 | nnet.cnn.layer.ReLULayer
+21 | Encoder-Stage-4-DropOut | nnet.cnn.layer.DropoutLayer | p=0.5
+22 | Encoder-Stage-4-MaxPool | nnet.cnn.layer.MaxPooling2DLayer
+23 | LatentNetwork-Bridge-Conv-1 | nnet.cnn.layer.Convolution2DLayer | 512 filters | kernel [3 3] | weights he | bias zeros
+24 | LatentNetwork-Bridge-ReLU-1 | nnet.cnn.layer.ReLULayer
+25 | LatentNetwork-Bridge-Conv-2 | nnet.cnn.layer.Convolution2DLayer | 512 filters | kernel [3 3] | weights he | bias zeros
+26 | LatentNetwork-Bridge-ReLU-2 | nnet.cnn.layer.ReLULayer
+27 | LatentNetwork-Bridge-DropOut | nnet.cnn.layer.DropoutLayer | p=0.5
+28 | Decoder-Stage-1-UpConv | nnet.cnn.layer.TransposedConvolution2DLayer | 256 filters | kernel [2 2] | weights he | bias zeros
+29 | Decoder-Stage-1-UpReLU | nnet.cnn.layer.ReLULayer
+30 | encoderDecoderSkipConnectionCrop4 | nnet.cnn.layer.Crop2DLayer
+31 | encoderDecoderSkipConnectionFeatureMerge4 | nnet.cnn.layer.ConcatenationLayer
+32 | Decoder-Stage-1-Conv-1 | nnet.cnn.layer.Convolution2DLayer | 256 filters | kernel [3 3] | weights he | bias zeros
+33 | Decoder-Stage-1-ReLU-1 | nnet.cnn.layer.ReLULayer
+34 | Decoder-Stage-1-Conv-2 | nnet.cnn.layer.Convolution2DLayer | 256 filters | kernel [3 3] | weights he | bias zeros
+35 | Decoder-Stage-1-ReLU-2 | nnet.cnn.layer.ReLULayer
+36 | Decoder-Stage-2-UpConv | nnet.cnn.layer.TransposedConvolution2DLayer | 128 filters | kernel [2 2] | weights he | bias zeros
+37 | Decoder-Stage-2-UpReLU | nnet.cnn.layer.ReLULayer
+38 | encoderDecoderSkipConnectionCrop3 | nnet.cnn.layer.Crop2DLayer
+39 | encoderDecoderSkipConnectionFeatureMerge3 | nnet.cnn.layer.ConcatenationLayer
+40 | Decoder-Stage-2-Conv-1 | nnet.cnn.layer.Convolution2DLayer | 128 filters | kernel [3 3] | weights he | bias zeros
+41 | Decoder-Stage-2-ReLU-1 | nnet.cnn.layer.ReLULayer
+42 | Decoder-Stage-2-Conv-2 | nnet.cnn.layer.Convolution2DLayer | 128 filters | kernel [3 3] | weights he | bias zeros
+43 | Decoder-Stage-2-ReLU-2 | nnet.cnn.layer.ReLULayer
+44 | Decoder-Stage-3-UpConv | nnet.cnn.layer.TransposedConvolution2DLayer | 64 filters | kernel [2 2] | weights he | bias zeros
+45 | Decoder-Stage-3-UpReLU | nnet.cnn.layer.ReLULayer
+46 | encoderDecoderSkipConnectionCrop2 | nnet.cnn.layer.Crop2DLayer
+47 | encoderDecoderSkipConnectionFeatureMerge2 | nnet.cnn.layer.ConcatenationLayer
+48 | Decoder-Stage-3-Conv-1 | nnet.cnn.layer.Convolution2DLayer | 64 filters | kernel [3 3] | weights he | bias zeros
+49 | Decoder-Stage-3-ReLU-1 | nnet.cnn.layer.ReLULayer
+50 | Decoder-Stage-3-Conv-2 | nnet.cnn.layer.Convolution2DLayer | 64 filters | kernel [3 3] | weights he | bias zeros
+51 | Decoder-Stage-3-ReLU-2 | nnet.cnn.layer.ReLULayer
+52 | Decoder-Stage-4-UpConv | nnet.cnn.layer.TransposedConvolution2DLayer | 32 filters | kernel [2 2] | weights he | bias zeros
+53 | Decoder-Stage-4-UpReLU | nnet.cnn.layer.ReLULayer
+54 | encoderDecoderSkipConnectionCrop1 | nnet.cnn.layer.Crop2DLayer
+55 | encoderDecoderSkipConnectionFeatureMerge1 | nnet.cnn.layer.ConcatenationLayer
+56 | Decoder-Stage-4-Conv-1 | nnet.cnn.layer.Convolution2DLayer | 32 filters | kernel [3 3] | weights he | bias zeros
+57 | Decoder-Stage-4-ReLU-1 | nnet.cnn.layer.ReLULayer
+58 | Decoder-Stage-4-Conv-2 | nnet.cnn.layer.Convolution2DLayer | 32 filters | kernel [3 3] | weights he | bias zeros
+59 | Decoder-Stage-4-ReLU-2 | nnet.cnn.layer.ReLULayer
+60 | encoderDecoderFinalConvLayer | nnet.cnn.layer.Convolution2DLayer | 2 filters | kernel [1 1] | weights glorot | bias zeros
+61 | FinalNetworkSoftmax-Layer | nnet.cnn.layer.SoftmaxLayer
+
+Connections (including skips)
+encoderImageInputLayer -> Encoder-Stage-1-Conv-1
+Encoder-Stage-1-Conv-1 -> Encoder-Stage-1-ReLU-1
+Encoder-Stage-1-ReLU-1 -> Encoder-Stage-1-Conv-2
+Encoder-Stage-1-Conv-2 -> Encoder-Stage-1-ReLU-2
+Encoder-Stage-1-ReLU-2 -> Encoder-Stage-1-MaxPool
+Encoder-Stage-1-ReLU-2 -> encoderDecoderSkipConnectionCrop1/in
+Encoder-Stage-1-MaxPool -> Encoder-Stage-2-Conv-1
+Encoder-Stage-2-Conv-1 -> Encoder-Stage-2-ReLU-1
+Encoder-Stage-2-ReLU-1 -> Encoder-Stage-2-Conv-2
+Encoder-Stage-2-Conv-2 -> Encoder-Stage-2-ReLU-2
+Encoder-Stage-2-ReLU-2 -> Encoder-Stage-2-MaxPool
+Encoder-Stage-2-ReLU-2 -> encoderDecoderSkipConnectionCrop2/in
+Encoder-Stage-2-MaxPool -> Encoder-Stage-3-Conv-1
+Encoder-Stage-3-Conv-1 -> Encoder-Stage-3-ReLU-1
+Encoder-Stage-3-ReLU-1 -> Encoder-Stage-3-Conv-2
+Encoder-Stage-3-Conv-2 -> Encoder-Stage-3-ReLU-2
+Encoder-Stage-3-ReLU-2 -> Encoder-Stage-3-MaxPool
+Encoder-Stage-3-ReLU-2 -> encoderDecoderSkipConnectionCrop3/in
+Encoder-Stage-3-MaxPool -> Encoder-Stage-4-Conv-1
+Encoder-Stage-4-Conv-1 -> Encoder-Stage-4-ReLU-1
+Encoder-Stage-4-ReLU-1 -> Encoder-Stage-4-Conv-2
+Encoder-Stage-4-Conv-2 -> Encoder-Stage-4-ReLU-2
+Encoder-Stage-4-ReLU-2 -> Encoder-Stage-4-DropOut
+Encoder-Stage-4-DropOut -> Encoder-Stage-4-MaxPool
+Encoder-Stage-4-DropOut -> encoderDecoderSkipConnectionCrop4/in
+Encoder-Stage-4-MaxPool -> LatentNetwork-Bridge-Conv-1
+LatentNetwork-Bridge-Conv-1 -> LatentNetwork-Bridge-ReLU-1
+LatentNetwork-Bridge-ReLU-1 -> LatentNetwork-Bridge-Conv-2
+LatentNetwork-Bridge-Conv-2 -> LatentNetwork-Bridge-ReLU-2
+LatentNetwork-Bridge-ReLU-2 -> LatentNetwork-Bridge-DropOut
+LatentNetwork-Bridge-DropOut -> Decoder-Stage-1-UpConv
+Decoder-Stage-1-UpConv -> Decoder-Stage-1-UpReLU
+Decoder-Stage-1-UpReLU -> encoderDecoderSkipConnectionCrop4/ref
+Decoder-Stage-1-UpReLU -> encoderDecoderSkipConnectionFeatureMerge4/in2
+encoderDecoderSkipConnectionCrop4 -> encoderDecoderSkipConnectionFeatureMerge4/in1
+encoderDecoderSkipConnectionFeatureMerge4 -> Decoder-Stage-1-Conv-1
+Decoder-Stage-1-Conv-1 -> Decoder-Stage-1-ReLU-1
+Decoder-Stage-1-ReLU-1 -> Decoder-Stage-1-Conv-2
+Decoder-Stage-1-Conv-2 -> Decoder-Stage-1-ReLU-2
+Decoder-Stage-1-ReLU-2 -> Decoder-Stage-2-UpConv
+Decoder-Stage-2-UpConv -> Decoder-Stage-2-UpReLU
+Decoder-Stage-2-UpReLU -> encoderDecoderSkipConnectionCrop3/ref
+Decoder-Stage-2-UpReLU -> encoderDecoderSkipConnectionFeatureMerge3/in2
+encoderDecoderSkipConnectionCrop3 -> encoderDecoderSkipConnectionFeatureMerge3/in1
+encoderDecoderSkipConnectionFeatureMerge3 -> Decoder-Stage-2-Conv-1
+Decoder-Stage-2-Conv-1 -> Decoder-Stage-2-ReLU-1
+Decoder-Stage-2-ReLU-1 -> Decoder-Stage-2-Conv-2
+Decoder-Stage-2-Conv-2 -> Decoder-Stage-2-ReLU-2
+Decoder-Stage-2-ReLU-2 -> Decoder-Stage-3-UpConv
+Decoder-Stage-3-UpConv -> Decoder-Stage-3-UpReLU
+Decoder-Stage-3-UpReLU -> encoderDecoderSkipConnectionCrop2/ref
+Decoder-Stage-3-UpReLU -> encoderDecoderSkipConnectionFeatureMerge2/in2
+encoderDecoderSkipConnectionCrop2 -> encoderDecoderSkipConnectionFeatureMerge2/in1
+encoderDecoderSkipConnectionFeatureMerge2 -> Decoder-Stage-3-Conv-1
+Decoder-Stage-3-Conv-1 -> Decoder-Stage-3-ReLU-1
+Decoder-Stage-3-ReLU-1 -> Decoder-Stage-3-Conv-2
+Decoder-Stage-3-Conv-2 -> Decoder-Stage-3-ReLU-2
+Decoder-Stage-3-ReLU-2 -> Decoder-Stage-4-UpConv
+Decoder-Stage-4-UpConv -> Decoder-Stage-4-UpReLU
+Decoder-Stage-4-UpReLU -> encoderDecoderSkipConnectionCrop1/ref
+Decoder-Stage-4-UpReLU -> encoderDecoderSkipConnectionFeatureMerge1/in2
+encoderDecoderSkipConnectionCrop1 -> encoderDecoderSkipConnectionFeatureMerge1/in1
+encoderDecoderSkipConnectionFeatureMerge1 -> Decoder-Stage-4-Conv-1
+Decoder-Stage-4-Conv-1 -> Decoder-Stage-4-ReLU-1
+Decoder-Stage-4-ReLU-1 -> Decoder-Stage-4-Conv-2
+Decoder-Stage-4-Conv-2 -> Decoder-Stage-4-ReLU-2
+Decoder-Stage-4-ReLU-2 -> encoderDecoderFinalConvLayer
+encoderDecoderFinalConvLayer -> FinalNetworkSoftmax-Layer

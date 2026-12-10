@@ -1,0 +1,3 @@
+Split,Cases,Slices,Positive,Negative,ForegroundPixels,ValidPixels,ForegroundFraction
+train,30,1071,444,627,1018472,40094567,0.0254017458275581
+validation,10,351,157,194,290173,13350224,0.021735440543919
