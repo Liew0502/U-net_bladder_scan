@@ -1,0 +1,5 @@
+NVIDIA GeForce RTX 3060 Laptop GPU | compute capability 8.6 | 6.000 GiB total | 5.001 GiB available at start
+Memory readings are point-in-time snapshots from MATLAB. Exact peak usage is unmeasured.
+Batch 4 passed: loss 0.7736250, all 46 gradient tensors finite, parameter update 0.0001000166. Forward/backward/update 5.563s.
+Available before and after smoke update 4.958 / 4.843 GiB.
+5-epoch pilot finished at batch 4. Available GPU memory snapshots (GiB) by epoch: [4.771 4.775 4.775 4.775 4.775]. Wall time 149.87 s including outputs.
