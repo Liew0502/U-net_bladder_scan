@@ -1,0 +1,10 @@
+UNet dataset verification
+Frozen manifest SHA-256 ccacbc5c7300fc0a7778f520b921010ebfbf53543ec6a23e4909f96104958dad
+Phase 2 manifest bytes SHA-256 f8e9d6f944b5669abad3415deca2afba10212950f1fb5d88500a1622bae2defa.
+Recovered the exact frozen bytes in Frozen_Split_Manifest.csv. Phase 2 IDs lost leading zeros; allocation matched all 50 original case/trial/split records and the final preprocessing inventory. Phase 2 file was preserved.
+All pairs, slice IDs, binary logical labels, finite single MRI, valid FOV, 256 x 256 shapes, P1-P99.9 and variant final_1mm_P99p9 verified.
+Class 0 background = channel 1. Class 1 bladder = channel 2.
+No split overlap. All slices included. No Test or Test_References files opened.
+Minimum cosine of processed array dimension 1 to RAS right: 0.996699. Anatomical flip reverses array dimension 1.
+train: 30 cases, 1071 slices, 444 positive, 627 negative, 1018472 foreground / 40094567 valid pixels.
+validation: 10 cases, 351 slices, 157 positive, 194 negative, 290173 foreground / 13350224 valid pixels.
