@@ -4,9 +4,26 @@ KIB4027 Pattern and Image Analysis · Group 9
 
 This MATLAB project uses a 2D U-Net to segment the bladder on axial pelvic MRI slices. It reconstructs the slice predictions into a 3D mask and restores the mask to the original scan grid for patient-level evaluation. The repository includes the source scans and labels, preprocessing code, model checkpoints, and saved test predictions and reports.
 
+## Final results package
+
+The [final U-Net results package](UNet_Final_Results/README.md) brings together the verified architecture, selected training history, validation and test results, and segmentation outputs for all 50 patients.
+
+| Split | Patients | Axial slice figures |
+| --- | ---: | ---: |
+| Training | 30 | 1,071 |
+| Validation | 10 | 351 |
+| Independent test | 10 | 372 |
+| **Total** | **50** | **1,794** |
+
+- [Report and presentation figures](UNet_Final_Results/07_Report_and_Presentation_Figures) · [Figure selection guide](UNet_Final_Results/08_Documentation/Report_Figure_Selection_Guide.md)
+- [Figure index](UNet_Final_Results/08_Documentation/Figure_Index.csv) · [Patient gallery inventory](UNet_Final_Results/08_Documentation/Patient_Segmentation_Inventory.csv) · [MAT segmentation masks](UNet_Final_Results/06_Final_Segmentation_Masks)
+- [Verified architecture](UNet_Final_Results/01_Network_Architecture/UNet_Architecture.png) · [Selected learning curves](UNet_Final_Results/02_Training_Results/Learning_Curves/Selected_Training_Learning_Curves.png) · [Final results summary](UNet_Final_Results/08_Documentation/Final_UNet_Results_Summary.txt)
+
+Each patient has a summary and an axial contact sheet. The validation and test galleries also include three-plane reconstructions and 3D bladder surfaces. Training galleries show predictions on the fitted data. The selected training history follows Experiment B (seed 42) through epoch 10 and Experiment F through epoch 20.
+
 ## Dataset and workflow
 
-The assignment uses 50 paired NIfTI MRI scans and reference masks. The [frozen patient split](Phase_2/Split_Manifest.csv) assigns 30 cases to training, 10 to validation, and 10 to testing. Preprocessing uses nominal 1 × 1 mm in-plane spacing, per-volume intensity normalization, and padding to 256 × 256. A valid field-of-view mask identifies acquired pixels. Held-out inference reads MRI and geometry only. Reference masks are opened during evaluation.
+The assignment uses 50 paired NIfTI MRI scans and reference masks. The [frozen patient split](Phase_3_UNet/Frozen_Split_Manifest.csv) assigns 30 cases to training, 10 to validation, and 10 to testing. Preprocessing uses nominal 1 × 1 mm in-plane spacing, per-volume intensity normalization, and padding to 256 × 256. A valid field-of-view mask identifies acquired pixels. Held-out inference reads MRI and geometry only. Reference masks are opened during evaluation.
 
 | Phase | Contents |
 | --- | --- |
@@ -19,14 +36,19 @@ The assignment uses 50 paired NIfTI MRI scans and reference masks. The [frozen p
 | [5A · Held-out inference](Phase_5_UNet_Test/Inference/README.md) | Frozen test predictions and timing |
 | [5B · Held-out evaluation](Phase_5_UNet_Test/Evaluation/README.md) | Original-grid 3D metrics, slice-level error analysis, and figures |
 
-## Held-out results
+## Validation and independent test results
 
-Phase 5 used **Experiment F at epoch 20**, selected on the validation set. It converted bladder probabilities to binary masks at a fixed threshold of 0.5. Results are patient-level means and sample standard deviations across 10 held-out patients.
+Phase 5 used **Experiment F at epoch 20**, selected on the validation set. It converted bladder probabilities to binary masks at a fixed threshold of 0.5. Dice and IoU are computed on each patient's original reference grid. The mean and sample SD give each patient equal weight.
+
+| Split | Patients | Dice | IoU |
+| --- | ---: | ---: | ---: |
+| Validation | 10 | 0.94648 ± 0.03525 | 0.90023 ± 0.06129 |
+| Independent test | 10 | 0.91681 ± 0.13149 | 0.86587 ± 0.17866 |
+
+Additional independent test results
 
 | Metric | Mean ± SD |
 | --- | ---: |
-| Dice | 0.917 ± 0.131 |
-| Intersection over union | 0.866 ± 0.179 |
 | Sensitivity | 0.943 ± 0.060 |
 | Precision | 0.913 ± 0.183 |
 | Absolute bladder volume error | 2.64 ± 2.97 mL |
