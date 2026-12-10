@@ -1,0 +1,9 @@
+{
+  "Experiment": "A",
+  "CompletedEpochs": 10,
+  "AppliedUpdates": 2680,
+  "LastAttemptedUpdate": 2680,
+  "BestEpoch": 4,
+  "Outcome": "completed",
+  "WallSeconds": 477.0313786
+}
