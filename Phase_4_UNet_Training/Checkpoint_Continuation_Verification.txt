@@ -1,0 +1,13 @@
+Phase 3E B seed-42 latest and best share SHA-256 2c6495fe84b6fda9deaac2ebf2febab562c64ab2a9ab4457badf2b6c2c9d9bc2
+Directly authenticated Phase 3 frozen manifest SHA-256 ccacbc5c7300fc0a7778f520b921010ebfbf53543ec6a23e4909f96104958dad
+Dropout Encoder-Stage-4-DropOut, probability 0.5
+Dropout LatentNetwork-Bridge-DropOut, probability 0.5
+Architecture, channel configuration, augmentation and stored run configuration verified.
+Epoch 10, Adam iteration 2680, parameter peak 1.40987039, 0 network state entries.
+Reproduced all ten processed and original-grid binary masks exactly.
+Dice 0.94357304 +/- 0.03860794, IoU 0.89532703 +/- 0.06550398, common loss 0.031812822, negative FPR 0.00060366311.
+Adam first and second moments match all 46 parameter tensors. Peaks 0.0203092899 and 0.00171666918.
+HostRandomState restored from the checkpoint.
+GPURandomState restored from the checkpoint.
+ShuffleAugmentationState restored from the checkpoint.
+Resume epoch 11, next Adam iteration 2681. GPU and acceleration kernels may vary at floating-point precision across processes.

@@ -1,0 +1,128 @@
+{
+  "Name": "Phase 4 U-Net",
+  "Seed": 42,
+  "Epochs": 50,
+  "Patience": 10,
+  "LearningRate": 0.0001,
+  "EmptyCEOnly": true,
+  "Optimizer": "Adam",
+  "Cap": 1,
+  "SnapshotLevels": [
+    1000,
+    1.0E+6,
+    1.0E+9,
+    1.0E+12,
+    1.0E+15
+  ],
+  "ActivationWatchLevel": 10000,
+  "SustainedGradientLevel": 1.0E+6,
+  "StableNorm": "max scaling; normalized FP32 squares, final FP64 multiplication",
+  "ManifestSHA256": "ccacbc5c7300fc0a7778f520b921010ebfbf53543ec6a23e4909f96104958dad",
+  "Architecture": {
+    "Seed": 42,
+    "InputSize": [
+      256,
+      256,
+      1
+    ],
+    "Classes": [
+      "background",
+      "bladder"
+    ],
+    "LabelIDs": [
+      0,
+      1
+    ],
+    "EncoderDepth": 4,
+    "FirstFilters": 32,
+    "Kernel": [
+      3,
+      3
+    ],
+    "LearningRate": 0.0001,
+    "RequestedBatchSize": 4,
+    "DiceWeight": 0.5,
+    "CEWeight": 0.5,
+    "DiceEpsilon": 1E-6,
+    "CrossEntropy": "Log-softmax computed from pre-softmax scores via stable log-sum-exp",
+    "LogitLayer": "encoderDecoderFinalConvLayer",
+    "Threshold": 0.5,
+    "PilotEpochs": 5,
+    "TinyMaxUpdates": 500,
+    "TinyTargetDice": 0.9,
+    "TinyMaxNegativeFPR": 0.005,
+    "RotationDegrees": 10,
+    "TranslationPixels": 10,
+    "ScaleInterval": [
+      0.9,
+      1.1
+    ],
+    "LeftRightFlipProbability": 0.5,
+    "MaxBladderCenterLoss": 0.02,
+    "AugmentationAttempts": 8,
+    "PreprocessingVariant": "final_1mm_P99p9",
+    "NormalizationPercentiles": [
+      1,
+      99.9
+    ],
+    "MATLABVersion": "24.2.0.2863752 (R2024b) Update 5",
+    "Toolboxes": [
+      {
+        "Name": "Computer Vision Toolbox",
+        "Version": "24.2",
+        "Release": "(R2024b)",
+        "Date": "12-Jul-2024"
+      },
+      {
+        "Name": "Deep Learning Toolbox",
+        "Version": "24.2",
+        "Release": "(R2024b)",
+        "Date": "21-Jun-2024"
+      },
+      {
+        "Name": "Image Processing Toolbox",
+        "Version": "24.2",
+        "Release": "(R2024b)",
+        "Date": "21-Jun-2024"
+      },
+      {
+        "Name": "MATLAB",
+        "Version": "24.2",
+        "Release": "(R2024b)",
+        "Date": "21-Jun-2024"
+      },
+      {
+        "Name": "Parallel Computing Toolbox",
+        "Version": "24.2",
+        "Release": "(R2024b)",
+        "Date": "21-Jun-2024"
+      },
+      {
+        "Name": "Statistics and Machine Learning Toolbox",
+        "Version": "24.2",
+        "Release": "(R2024b)",
+        "Date": "21-Jun-2024"
+      }
+    ],
+    "GPU": "NVIDIA GeForce RTX 3060 Laptop GPU",
+    "FrozenManifestSHA256": "ccacbc5c7300fc0a7778f520b921010ebfbf53543ec6a23e4909f96104958dad",
+    "Phase2ManifestObservedSHA256": "f8e9d6f944b5669abad3415deca2afba10212950f1fb5d88500a1622bae2defa",
+    "ParameterCount": 7.759554E+6,
+    "ActualBatchSize": 4,
+    "PilotGradientClipNorm": 1
+  },
+  "SourceCheckpoint": "C:\\Users\\Liew\\Desktop\\UM\\Year 4\\KIB4027 Pattern and Image Analysis\\Assignment\\Phase_3E_Stability\\Experiment_B\\Latest.mat",
+  "SourceCheckpointSHA256": "2c6495fe84b6fda9deaac2ebf2febab562c64ab2a9ab4457badf2b6c2c9d9bc2",
+  "PriorWallSeconds": 445.9192156,
+  "TrainPatients": 30,
+  "TrainSlices": 1071,
+  "ValidationPatients": 10,
+  "ValidationSlices": 351,
+  "SharedNormalizationPercentiles": [
+    1,
+    99.9
+  ],
+  "ValidationObjective": "Common unmodified Dice plus log-domain CE",
+  "Selection": "Strict mean original-grid patient Dice",
+  "Resumed": true
+}

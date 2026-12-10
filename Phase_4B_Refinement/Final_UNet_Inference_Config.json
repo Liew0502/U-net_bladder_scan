@@ -1,0 +1,30 @@
+{
+  "SelectedArm": "F",
+  "Epoch": 20,
+  "ModelFile": "Final_Selected_UNet_Model.mat",
+  "ModelSHA256": "8a1eaad2b68149d9a60d79aaf9cda276b30180baffc620d740f522979c69abff",
+  "FrozenManifestSHA256": "ccacbc5c7300fc0a7778f520b921010ebfbf53543ec6a23e4909f96104958dad",
+  "InputSize": [
+    256,
+    256,
+    1
+  ],
+  "PreprocessingVariant": "final_1mm_P99p9",
+  "NormalizationPercentiles": [
+    1,
+    99.9
+  ],
+  "BackgroundChannel": 1,
+  "BladderChannel": 2,
+  "BladderLabel": 1,
+  "Threshold": 0.5,
+  "InferenceFunction": "predict with built-in terminal softmax",
+  "UseValidFOV": true,
+  "ReconstructionFunction": "reconstruct_axial_masks",
+  "RestorationFunction": "restore_reference_grid",
+  "AnatomicalPostprocessing": false,
+  "ValidationDice": 0.94647572313792949,
+  "ValidationIoU": 0.90023485201065534,
+  "BuiltInVsExplicitMaxDelta": 2.98023224E-8,
+  "BuiltInVsExplicitRawThresholdDisagreements": 0
+}

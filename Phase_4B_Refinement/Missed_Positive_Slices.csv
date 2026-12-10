@@ -1,0 +1,6 @@
+CaseID,AxialSliceIndex,ReferenceBladderPixels,PredictedBladderPixels,MaximumBladderProbability,MaximumProbabilityInReference,ReferenceBladderArea_mm2,FirstPositiveAxialSlice,LastPositiveAxialSlice,SlicesFromFirst,SlicesFromLast,SlicesFromNearestEnd,Position,PatientMedianPositiveArea_mm2,ReferenceAreaPercentOfPatientMedian,AreaRankAmongPositiveSlices
+002003,24,92,0,0.4344603,0.0005713119,91.9999989181369,24,36,0,12,0,First positive slice,568.999993308912,16.1687170474517,1
+002005,20,183,0,0.4150237,0.4150237,182.999997848033,20,36,0,16,0,First positive slice,2027.99997615197,9.02366863905326,1
+002015,40,172,0,0.04716982,0.04716982,172.000000144312,24,40,16,0,0,Last positive slice,2081.00000174601,8.26525708793849,1
+002035,14,249,0,8.047676e-05,1.215541e-05,248.999997019927,14,36,0,22,0,First positive slice,2675.99996797319,9.30493273542601,1
+002036,27,102,0,0.01775156,0.01775156,101.999998800543,27,36,0,9,0,First positive slice,1614.9999810086,6.31578947368421,1

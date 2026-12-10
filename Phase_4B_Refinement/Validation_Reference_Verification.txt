@@ -1,0 +1,12 @@
+Original binary references from native NIfTI label 1. Processed masks are used only as loss targets.
+001004 | dimensions [180 180 36] | affine difference 0 | 21165 bladder voxels
+002002 | dimensions [180 180 43] | affine difference 0 | 34512 bladder voxels
+002003 | dimensions [199 199 36] | affine difference 0 | 6682 bladder voxels
+002005 | dimensions [199 199 36] | affine difference 0 | 28744 bladder voxels
+002013 | dimensions [512 512 23] | affine difference 0 | 163825 bladder voxels
+002015 | dimensions [199 199 40] | affine difference 0 | 32895 bladder voxels
+002017 | dimensions [199 199 40] | affine difference 0 | 57606 bladder voxels
+002035 | dimensions [199 199 36] | affine difference 0 | 51632 bladder voxels
+002036 | dimensions [199 199 36] | affine difference 0 | 15413 bladder voxels
+002043 | dimensions [512 512 25] | affine difference 0 | 108321 bladder voxels
+10 validation references verified and cached. No held-out test references opened.

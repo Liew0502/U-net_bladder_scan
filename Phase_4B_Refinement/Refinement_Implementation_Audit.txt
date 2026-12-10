@@ -1,0 +1,9 @@
+MATLAB 24.2.0.2863752 (R2024b) Update 5 | GPU NVIDIA GeForce RTX 3060 Laptop GPU
+Phase 4 best SHA-256 2c6495fe84b6fda9deaac2ebf2febab562c64ab2a9ab4457badf2b6c2c9d9bc2
+Frozen manifest SHA-256 ccacbc5c7300fc0a7778f520b921010ebfbf53543ec6a23e4909f96104958dad
+Architecture, class order, dropout and batch dimensions verified against the Phase 3 U-Net. Original epoch 10 and Adam iteration 2680. All three random states are available.
+Parameter and Adam moment absolute peaks: 1.40987039, 0.0203092899, 0.00171666918.
+Reproduced all 10 baseline binary masks exactly on both grids. Mean Dice 0.943573038, mean IoU 0.895327033, common loss 0.0318128225.
+On all 351 validation slices (46006272 class probabilities), built-in vs explicit FP32 max absolute delta 2.98023224e-08, normalization error 1.1920929e-07, raw threshold disagreements 0. Tolerances 3e-7 and 2e-7.
+Both variants use canonical built-in inference output for mask generation and use the same native-grid reconstruction and common Dice-plus-CE validation loss. The explicit path in F computes probabilities from pre-softmax logits only in training.
+Only the frozen training and validation cases were used. Phase 4 safeguards, optimizer moments, dropout, augmentation, preprocessing and threshold are reused.

@@ -1,0 +1,6 @@
+Original and explicit Dice, CE and combined norms from identical saved weights, inputs and reset GPU RNG. No Adam steps.
+Update 4259 | reference 6993 | explicit 0 | logged total 5464.09655 | replay total 5464.09655 | Dice 6.49285051 | CE 10926.0913
+Update 4259 | reference 6993 | explicit 1 | logged total 5464.09655 | replay total 5466.10867 | Dice 6.41115971 | CE 10926.0913
+Update 4288 | reference 374 | explicit 0 | logged total 25350.1021 | replay total 25350.1021 | Dice 50708.5074 | CE 14.9481112
+Update 4288 | reference 374 | explicit 1 | logged total 25350.1021 | replay total 12.7099735 | Dice 11.1230859 | CE 14.9481112
+CE and logits matched for each replay. Different component norms do not establish the initiating cause or prove that future activation growth is prevented.

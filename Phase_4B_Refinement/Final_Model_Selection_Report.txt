@@ -1,0 +1,19 @@
+KIB4027 | PHASE 4B FINAL U-NET MODEL SELECTION
+
+Both experiments independently restored the epoch-10 model, Adam iteration and moments, and all random streams. Batch IDs and augmented foreground/support counts matched across overlapping attempts. Training used only the frozen development set.
+The original checkpoint remains eligible. A refinement must end without a safeguard stop and strictly improve original-grid mean validation Dice to replace it.
+Baseline | completed 10, best 10, Dice 0.943573 +/- 0.038608, IoU 0.895327 +/- 0.065504, latest Dice 0.943573, max raw NaN, max feature NaN, continuation 0.0s | Verified fallback
+E | completed 16, best 16, Dice 0.943828 +/- 0.042070, IoU 0.896193 +/- 0.071494, latest Dice 0.943828, max raw 3625.4, max feature 1.70722e+06, continuation 803.1s | Sustained activation growth with elevated raw gradient.
+  Best newly completed epoch 16 had Dice 0.943828.
+  Safeguard rejected global Adam update 4446. The best checkpoint from this run was ineligible for promotion.
+F | completed 20, best 20, Dice 0.946476 +/- 0.035251, IoU 0.900235 +/- 0.061290, latest Dice 0.946476, max raw 103.219, max feature 545.846, continuation 40805.3s | Planned endpoint reached
+  Best newly completed epoch 20 had Dice 0.946476.
+  Epoch 15 contains an anomalous wall-clock interval (40105.5 s recorded). The uninterrupted update sequence was verified. The raw timing is unsuitable for comparing compute speed.
+The selected arm met the stability endpoint and improved mean Dice by 0.002903. The modest gain and variation across epochs supported freezing after the initial comparison, with no combined arm or epoch-30 extension.
+Selected F epoch 20 | Dice 0.946476 +/- 0.035251 | IoU 0.900235 +/- 0.061290 | common validation loss 0.027102647.
+All ten binary predictions match the saved masks exactly on the processed and original grids. Dice range 0.868407–0.977728.
+Bladder-negative pixel false-positive rate 0.064591% (4755/7361722). Completely missed positive slices 5/157. Median absolute volume error 1.4844 mL.
+At the selected checkpoint, built-in vs explicit inference probability max difference 2.9802322e-08, normalization error 1.1920929e-07, raw threshold disagreements 0 across 46006272 class probabilities. Built-in inference is canonical.
+Model SHA-256 8a1eaad2b68149d9a60d79aaf9cda276b30180baffc620d740f522979c69abff
+Inference configuration SHA-256 14608f80078f4aa3703d416ed953b619731beda11a5845533981a45314171917
+Long-term stability and performance on independent cases remain unverified. Validation used the fixed threshold and raw masks without anatomical post-processing. Stop for review before Phase 5.
