@@ -1,0 +1,15 @@
+UNet tiny fit | augmentation disabled | fresh seed 42 | Adam 0.0001 | batch 4
+6 positive and 3 negative training slices. Positive Dice pools all selected positive pixels.
+Initial/full-subset inference loss 0.724557 / 0.082059; final optimization batch loss 0.067623.
+Positive Dice 0.00000 to 0.92797. Negative false-positive pixels 0 of 111602 valid (0.00000%).
+125 updates in 11.22 s. GPU memory available start/end 4.910 / 4.814 GiB (snapshots, not peak).
+Provisional target: Dice 0.90 and negative FPR at most 0.500%. Met: 1.
+001006 | axial 24 | positive 1 | reference 2744 | predicted 3494 | positive Dice 0.87913
+001006 | axial 25 | positive 1 | reference 2720 | predicted 3392 | positive Dice 0.88973
+001006 | axial 18 | positive 0 | reference 0 | predicted 0 | positive Dice NaN
+002039 | axial 37 | positive 1 | reference 6802 | predicted 7097 | positive Dice 0.96309
+002039 | axial 36 | positive 1 | reference 6776 | predicted 7321 | positive Dice 0.95325
+002039 | axial 18 | positive 0 | reference 0 | predicted 0 | positive Dice NaN
+002024 | axial 28 | positive 1 | reference 1984 | predicted 2303 | positive Dice 0.88733
+002024 | axial 27 | positive 1 | reference 1980 | predicted 2201 | positive Dice 0.89644
+002024 | axial 19 | positive 0 | reference 0 | predicted 0 | positive Dice NaN
