@@ -1,0 +1,14 @@
+Phase 5A checksum and split gate passed before reference masks were loaded.
+Observed MAT schema: CaseID, Split, OriginalReferenceMask (logical), OriginalReferenceSize, OriginalReferenceAffineRAS.
+Phase 2 had already exported bladder label 1 as binary. No original reference was altered for primary evaluation.
+001005 | size [180 180 36] | axis LPS | spacing [1 1 2] | source unit Millimeter | 18362 original reference voxels | affine verified
+002010 | size [512 512 33] | axis LPS | spacing [0.390625 0.390625 3.300001] | source unit Unknown | 77390 original reference voxels | affine verified
+002011 | size [512 512 25] | axis LPS | spacing [0.390625 0.390625 3.299997] | source unit Unknown | 15405 original reference voxels | affine verified
+002018 | size [199 199 45] | axis LPS | spacing [1 1 2] | source unit Millimeter | 78262 original reference voxels | affine verified
+002020 | size [199 199 46] | axis LPS | spacing [1 1 2] | source unit Millimeter | 85131 original reference voxels | affine verified
+002029 | size [199 199 36] | axis LPS | spacing [1 1 2] | source unit Millimeter | 18229 original reference voxels | affine verified
+002030 | size [199 199 36] | axis LPS | spacing [1 1 2] | source unit Millimeter | 27829 original reference voxels | affine verified
+002034 | size [180 180 43] | axis LPS | spacing [1 1 2] | source unit Millimeter | 56162 original reference voxels | affine verified
+002040 | size [199 199 36] | axis LPS | spacing [1 1 2] | source unit Millimeter | 13138 original reference voxels | affine verified
+002041 | size [199 199 36] | axis LPS | spacing [1 1 2] | source unit Millimeter | 54682 original reference voxels | affine verified
+For 002010 and 002011 the source mask header unit is unknown. The recorded spacing falls in the source protocol's millimetre ranges and inherits the Phase 2 mm convention. Their physical area, distance and volume are conditional on that convention.

@@ -1,0 +1,39 @@
+KIB4027 | INDEPENDENT U-NET TEST EVALUATION
+
+Experiment F epoch 20, fixed threshold >=0.5 and no anatomical post-processing. Original-grid volumetric metrics include the ten frozen test patients. Patient-level means are equally weighted.
+
+Dice | n=10 | mean 0.916811 | sample SD 0.131494 | median 0.970315 | range 0.553848 to 0.982929
+IoU | n=10 | mean 0.865867 | sample SD 0.178664 | median 0.942344 | range 0.38298 to 0.96643
+Sensitivity | n=10 | mean 0.942967 | sample SD 0.0595202 | median 0.962723 | range 0.786573 to 0.990168
+Precision | n=10 | mean 0.913428 | sample SD 0.182746 | median 0.975698 | range 0.397829 to 0.988151
+ReferenceVolume_mL | n=10 | mean 75.0316 | sample SD 57.5553 | median 47.3135 | range 7.75703 to 170.262
+PredictedVolume_mL | n=10 | mean 75.6357 | sample SD 57.5066 | median 48.0738 | range 17.7669 to 172.77
+SignedVolumeError_mL | n=10 | mean 0.604059 | sample SD 4.01899 | median -0.453 | range -5.328 to 10.0099
+AbsoluteVolumeError_mL | n=10 | mean 2.64086 | sample SD 2.96795 | median 1.606 | range 0.366 to 10.0099
+RelativeVolumeError_pct | n=10 | mean 10.7483 | sample SD 42.1499 | median -0.578641 | range -20.2771 to 129.043
+AbsoluteRelativeVolumeError_pct | n=10 | mean 16.8 | sample SD 39.892 | median 1.63486 | range 0.334662 to 129.043
+HD95_mm | n=10 | mean 3.9593 | sample SD 5.86824 | median 2 | range 1 to 20.4645
+
+Two reference headers (002010 and 002011) omit spatial units. Physical metrics for these cases use the Phase 2 millimetre convention, consistent with the source protocol https://zenodo.org/records/7013610. Their overlap scores are unit-independent.
+HD95 uses the maximum of the two directed 95th-percentile nearest-neighbour distances between physical boundary voxel centres.
+
+Worst case 002011 | Dice 0.553848 | IoU 0.382980 | FP 21247 FN 1368 | signed volume error +10.010 mL
+Median-ranked (fifth of ten, ascending) case 001005 | Dice 0.969167 | IoU 0.940178 | FP 427 FN 697 | signed volume error -0.540 mL
+Best case 002020 | Dice 0.982929 | IoU 0.966430 | FP 2091 FN 837 | signed volume error +2.508 mL
+
+SECONDARY PROCESSED-GRID SLICE ANALYSIS
+157 reference-positive and 215 reference-negative slices. 2 completely missed positives and 7 negatives with false positives.
+Pooled negative-slice false-positive pixel rate 0.043167% (3533/8184527 valid pixels).
+2 of 2 misses were exactly on the first or last positive slice, and 2 were within one axial index of an end, including the endpoints.
+Missed reference areas 82 to 150 mm², or 5.226% to 6.769% of the respective patient median positive area. 2 were the smallest reference-positive region for the patient.
+Maximum valid-FOV bladder probability on missed slices ranged from 0.000529993 to 0.00415459. The sizes and locations are observations. The error analysis did not establish a causal mechanism.
+Overlays display shared-grid MRI, mapped reference and axial prediction. Coronal and sagittal panels are reconstructed views.
+
+FROZEN INFERENCE TIMING
+NVIDIA GeForce RTX 3060 Laptop GPU | MATLAB 24.2.0.2863752 (R2024b) Update 5 | batch 4.
+Network 2.113182 s total | 0.211318 +/- 0.144154 s/patient. Pipeline 4.753214 s total | 0.475321 +/- 0.206056 s/patient.
+Model load 3.817084 s, GPU model transfer 0.177364 s, synthetic warm-up 2.294321 s, separate export 2.390408 s.
+The Phase 5A pipeline sums MRI load and first-pass segmentation, excluding setup, warm-up, repeat prediction, hashing and export. Training time is outside this measurement.
+Phase 5B evaluation 31.719 s elapsed, including 3.212 s for per-case loading, checks and metrics and 22.270 s for figure generation.
+
+All frozen hashes passed before and after evaluation. Independent index-set Dice and IoU checks passed. Stop for review before the paired Chan–Vese comparison.

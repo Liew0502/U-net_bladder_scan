@@ -1,0 +1,10 @@
+Synthetic 5x2x2 lattice with 2x3x4 mm voxels (0.024 mL). Reference occupies centres 2 and 3 along the first axis.
+Precision is undefined (NaN) when prediction is empty. Sensitivity and relative volume errors are undefined for empty reference. Both-empty Dice and IoU are NaN. HD95 is NaN when either mask is empty.
+HD95 uses physical RAS centres of boundary voxels with at least one background face-neighbour, and the maximum of the two directed 95th percentiles. Nearest-neighbour search avoids all-pairs matrices.
+Perfect passed | TP 2 FP 0 FN 0 TN 18 | Dice 1.00000 IoU 1.00000 | HD95 0.00000 mm.
+Nonoverlapping passed | TP 0 FP 2 FN 2 TN 16 | Dice 0.00000 IoU 0.00000 | HD95 4.00000 mm.
+Partial overlap passed | TP 1 FP 1 FN 1 TN 17 | Dice 0.50000 IoU 0.33333 | HD95 2.00000 mm.
+Empty prediction passed | TP 0 FP 0 FN 2 TN 18 | Dice 0.00000 IoU 0.00000 | HD95 NaN mm.
+Under-segmentation passed | TP 1 FP 0 FN 1 TN 18 | Dice 0.66667 IoU 0.50000 | HD95 2.00000 mm.
+Over-segmentation passed | TP 2 FP 1 FN 0 TN 17 | Dice 0.80000 IoU 0.66667 | HD95 2.00000 mm.
+Both-empty undefined conventions passed. All requested metrics matched the manually calculated values.

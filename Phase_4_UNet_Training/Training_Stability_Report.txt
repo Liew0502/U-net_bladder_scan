@@ -1,0 +1,26 @@
+KIB4027 | PHASE 4 NUMERICAL MONITORING
+
+Outcome: Sustained activation growth with elevated raw gradient.
+Applied updates in this phase 1607, flagged attempted updates 1.
+Finite losses, logits and raw gradients were required before Adam. Finite parameter and moment magnitudes were required before accepting candidate updates. The applied gradient L2 cap was 1.0.
+First crossings of raw norm [1000;1000000;1000000000;1000000000000;1e+15] captured pre-update model, optimizer, augmented batch and RNG. Feature inspection values at or above 10000 captured snapshots.
+The run stops on nonfinite checks, three raw norms at or above 1000000 within a 20-batch window in one epoch, or consecutive high feature inspections with a raw norm at or above 1000 on the second inspection.
+Raw gradient median 0.373612, P95 10.8715, P99 95.2741, maximum 29028.8. Clipped 25.202%. Maximum applied norm 1.0000002.
+Maximum absolute training logit 1.41963e+09, parameter 1.41127, first Adam moment 0.168086, second Adam moment 0.0042389.
+Feature inspection rows 133 across 19 updates. Maximum inspected activation magnitude 1.91405e+09.
+Phase 3E B seed 42 had a maximum raw gradient norm of 148.106 in epochs 1–10.
+Phase 4 raw gradient count at or above 1e3 / 1e6 / 1e9: 7 / 0 / 0.
+All-negative | 186 batches | gradient median/P95/P99 5.85082e-05 / 0.692546 / 4.12464 | maximum 6.67055 | clipped 4.301% | mean Dice term 0.945831 | mean CE 0.000978323 | mean objective 0.000978324.
+Foreground-containing | 1421 batches | gradient median/P95/P99 0.431022 / 13.5834 / 184.149 | maximum 29028.8 | clipped 27.938% | mean Dice term 0.0809323 | mean CE 1.01016 | mean objective 0.545547.
+Verified the conditional objective from every applied Phase 4 update.
+Rejected epoch 16 batch 268 (update 4288) before applying Adam. It contained 374 valid reference bladder pixels. Raw norm 25350.102, max absolute logit 1.9140461e+09, Dice term 0.58900404, CE 0.29358521. Parameter peak before the update 1.411271.
+Feature inspection update 4259 | maximum 3859990.8 at encoderDecoderFinalConvLayer.
+Feature inspection update 4288 | maximum 1.9140461e+09 at encoderDecoderFinalConvLayer.
+Across applied and rejected attempts, 0 all-negative and 8 foreground-containing batches had raw gradient norm at or above 1000.
+The latest completed checkpoint retains epoch 15, while the incomplete epoch state and captured batches remain as diagnostics.
+
+STOP BATCH REPLAY
+Saved Phase 4 pre-update weights and training batches. GPU RNG was restored before each forward pass. This replay applies no Adam updates.
+Epoch 16 update 4259 | valid foreground 6993 pixels | logged raw 5464.09655 | replay total 5464.09655 | Dice 6.49285051 | CE 10926.0913
+Epoch 16 update 4288 | valid foreground 374 pixels | logged raw 25350.1021 | replay total 25350.1021 | Dice 50708.5074 | CE 14.9481112
+Gradient magnitudes are component norms before the combined objective weights and can overlap or partially cancel. The captured batches establish component contributions for those updates. The initiating cause of activation growth remains open.

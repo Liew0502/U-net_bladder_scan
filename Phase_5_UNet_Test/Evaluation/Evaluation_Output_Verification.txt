@@ -1,0 +1,6 @@
+Pre- and post-evaluation SHA-256 checks matched all 30 prediction files, the model, both inference configurations, split, prediction manifest and timing CSV.
+Ten unique patients and all 372 axial slices were included. Six synthetic cases and both-empty conventions passed.
+Independent set-based verification: maximum Dice difference 0, IoU difference 0, Dice-IoU identity residual 1.11022302463e-16.
+All native predictions and references are aligned within affine tolerance 1e-8. Physical units for 002010 and 002011 follow the documented mm convention.
+No retraining, prediction regeneration, threshold tuning or anatomical post-processing.
+
