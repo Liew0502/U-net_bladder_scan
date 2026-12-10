@@ -1,0 +1,17 @@
+{
+  "Phase_3_UNet/Frozen_Split_Manifest.csv": "ccacbc5c7300fc0a7778f520b921010ebfbf53543ec6a23e4909f96104958dad",
+  "Phase_3_UNet/Best_Pilot_Model.mat": "a851b3081c41a6a689454b21ac8bb26109731418b6889527d69e7ed9121cc533",
+  "Phase_3_UNet/Latest_Pilot_Model.mat": "f6afc260bf6da229595dd76ea4d346a437a75b20d401dc19b186936fd2e27f4f",
+  "Phase_3_UNet/Pilot_Training_History.csv": "ee38c89b1e28cdac6331b58540757d13a6a0baac6d381b1b09bd81b1fb2343f1",
+  "Phase_3_UNet/Pilot_Validation_Metrics.csv": "3aaac0e1e563144757d7d6ca7bcfce4326df0e8a06d9464938f5d3f98bf98415",
+  "Phase_3_UNet/UNet_Config.json": "07a5820455da4ad29425d74d38ed83e27cbc1d10af6f890a37d92e8af915446b",
+  "Phase_3_UNet/run_unet_pilot.m": "b7384de7e9491be028c1c6c0eea0b491413c8ed3e6fcd0ce46de7ce5f8dd555c",
+  "Phase_3_UNet/unet_masked_loss.m": "21b6b6bee737bb90a3be47d2437f292aa3023d54a83f3b4e64c1f18e0f0304ce",
+  "Phase_3_UNet/unet_gradient_step.m": "953bdb14c9d06a89100cf39941b9ff0ab1b556df895dbe629080a4cb099c26ce",
+  "Phase_3_UNet/unet_loss_from_terms.m": "636b48d42e18588efaffc3a2184f2abc2ca02fcb762cf5c7efd0b9b4808dc23f",
+  "Phase_3_UNet/build_pilot_unet.m": "aa3f574a442a16278f9ce321fd696f3f4383154e9c434e8a42e9d13fc9190942",
+  "Phase_3_UNet/unet_gpu_batch.m": "280af2133ff601ad1d95bb1a9be6fb2185bb33401f3f43087480c5695a56961b",
+  "Phase_3_UNet/augment_unet_slice.m": "a2019805c29b6d7d588f2c4ec9bb781768caeb0cfd0d352f1971c35b963ed02c",
+  "Phase_2/Split_Manifest.csv": "f8e9d6f944b5669abad3415deca2afba10212950f1fb5d88500a1622bae2defa",
+  "Phase_2/Final_Reports/Final_Preprocessing_Config.json": "d5009dd178af5205152a4274726558e610dae248548db13c56a7dc69f4667544"
+}

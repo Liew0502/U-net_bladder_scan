@@ -1,0 +1,23 @@
+{
+  "RecommendationStatus": "Next monitored training candidate for review",
+  "Experiment": "B",
+  "PrimarySeed": 42,
+  "ConfirmationSeed": 137,
+  "LearningRate": 0.0001,
+  "EmptyBatchCEOnly": true,
+  "GradientClipGlobalL2": 1,
+  "GradientNormMethod": "max scaling; normalized FP32 squares, final FP64 multiplication",
+  "DiceEpsilon": 1E-6,
+  "DiceWeightForegroundBatch": 0.5,
+  "CEWeightForegroundBatch": 0.5,
+  "Seed42LateValidationDice": 0.889360010080763,
+  "Seed137LateValidationDice": 0.858870150761338,
+  "BatchSize": 4,
+  "EncoderDepth": 4,
+  "InitialFilters": 32,
+  "Threshold": 0.5,
+  "PreprocessingVariant": "final_1mm_P99p9",
+  "FrozenManifestSHA256": "ccacbc5c7300fc0a7778f520b921010ebfbf53543ec6a23e4909f96104958dad",
+  "ValidationLoss": "Common unmodified Dice plus log-domain CE",
+  "RequiredNumericalMonitoring": "Pre-Adam finite checks; scaled norms and logit/moment checks; snapshot and stop on nonfinite failure"
+}

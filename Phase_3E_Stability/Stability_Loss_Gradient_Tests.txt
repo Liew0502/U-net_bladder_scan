@@ -1,0 +1,50 @@
+Toy arrays: 4x4 pixels, two slices, one padded corner per slice. Norms are L2.
+Probability derivative is the unweighted Dice-only derivative. Other toy columns differentiate through softmax to logits.
+Pattern | Probability | Dice dP | Dice dLogit | Combined loss / dLogit | CE-only-empty loss / dLogit
+empty | 0 | 5.47723e+06 | 0.923391 | 0 / 0.461696 | 0 / 0
+empty | 1e-12 | 5.4769e+06 | 0.923336 | 1.50204e-05 / 0.461668 | 0 / 2.58199e-13
+empty | 1e-09 | 5.16281e+06 | 0.870385 | 0.0145631 / 0.435192 | 0 / 2.58199e-10
+empty | 1e-06 | 5699.5 | 0.00806031 | 0.483871 / 0.00403028 | 9.53674e-07 / 2.58199e-07
+empty | 0.001 | 0.0060854 | 8.59745e-06 | 0.500484 / 0.000133398 | 0.00100049 / 0.000258199
+empty | 0.01 | 6.08577e-05 | 8.52051e-07 | 0.505023 / 0.00129142 | 0.0100503 / 0.00258199
+empty | 0.5 | 2.43432e-08 | 8.60663e-09 | 0.846574 / 0.0645497 | 0.693147 / 0.129099
+empty | 0.99 | 6.20937e-09 | 8.69352e-11 | 2.80259 / 0.127808 | 4.60517 / 0.255617
+empty | 1 | 6.08581e-09 | 7.25485e-16 | 500.5 / 0.129099 | 1000 / 0.258199
+small-one-pixel | 0 | 2 | 3.37174e-07 | 17.1667 / 0.0235704 | 17.1667 / 0.0235704
+small-one-pixel | 1e-12 | 2 | 3.37174e-07 | 0.960517 / 0.0235704 | 0.960517 / 0.0235704
+small-one-pixel | 1e-09 | 2 | 3.37174e-07 | 0.845387 / 0.0235704 | 0.845387 / 0.0235704
+small-one-pixel | 1e-06 | 1.99994 | 2.82833e-06 | 0.730258 / 0.0235716 | 0.730258 / 0.0235716
+small-one-pixel | 0.001 | 1.93989 | 0.00274067 | 0.614641 / 0.0249173 | 0.614641 / 0.0249173
+small-one-pixel | 0.01 | 1.52796 | 0.0213925 | 0.573918 / 0.0340647 | 0.573918 / 0.0340647
+small-one-pixel | 0.5 | 0.122907 | 0.0434543 | 0.815324 / 0.0749353 | 0.815324 / 0.0749353
+small-one-pixel | 0.99 | 0.0640528 | 0.000896782 | 2.69375 / 0.125741 | 2.69375 / 0.125741
+small-one-pixel | 1 | 0.0634329 | 7.56179e-09 | 483.801 / 0.12693 | 483.801 / 0.12693
+mixed | 0 | 1 | 1.68587e-07 | 67.1667 / 0.0471405 | 67.1667 / 0.0471405
+mixed | 1e-12 | 1 | 1.68587e-07 | 2.34207 / 0.0471405 | 2.34207 / 0.0471405
+mixed | 1e-09 | 1 | 1.68587e-07 | 1.88155 / 0.0471405 | 1.88155 / 0.0471405
+mixed | 1e-06 | 0.999991 | 1.4142e-06 | 1.42103 / 0.0471411 | 1.42103 / 0.0471411
+mixed | 0.001 | 0.991573 | 0.00140089 | 0.959958 / 0.0477939 | 0.959958 / 0.0477939
+mixed | 0.01 | 0.921843 | 0.0129065 | 0.802064 / 0.0531377 | 0.802064 / 0.0531377
+mixed | 0.5 | 0.196656 | 0.0695285 | 0.741311 / 0.0902513 | 0.741311 / 0.0902513
+mixed | 0.99 | 0.110618 | 0.00154873 | 2.37874 / 0.119238 | 2.37874 / 0.119238
+mixed | 1 | 0.10964 | 1.30701e-08 | 433.716 / 0.120185 | 433.716 / 0.120185
+Toy saturated false positive retains CE penalty and nonzero logit gradient. Scaled norm of [1e30,-1e30] = 1.414214e+30.
+Max measured empty-case Dice logit norm on the toy grid 0.9233911. Check the installed softmax backward against its analytic derivative before drawing conclusions.
+CPU foreground logit -1000 | builtin p 0 and dP/dZfg 1.19209275e-07 | explicit exp-normalize p 0 and gradient 0 | analytic p(1-p) 0
+CPU foreground logit -30 | builtin p 9.35762291e-14 and dP/dZfg 1.19209275e-07 | explicit exp-normalize p 9.35762291e-14 and gradient 9.35762291e-14 | analytic p(1-p) 9.35762291e-14
+CPU foreground logit -13 | builtin p 2.26032421e-06 and dP/dZfg 2.26031898e-06 | explicit exp-normalize p 2.26032421e-06 and gradient 2.26031921e-06 | analytic p(1-p) 2.2603191e-06
+CPU foreground logit -1 | builtin p 0.268941432 and dP/dZfg 0.196611941 | explicit exp-normalize p 0.268941432 and gradient 0.196611941 | analytic p(1-p) 0.196611938
+CPU foreground logit 0 | builtin p 0.5 and dP/dZfg 0.25 | explicit exp-normalize p 0.5 and gradient 0.25 | analytic p(1-p) 0.25
+GPU foreground logit -1000 | builtin p 0 and dP/dZfg 1.19209275e-07 | explicit exp-normalize p 0 and gradient 0 | analytic p(1-p) 0
+GPU foreground logit -30 | builtin p 9.35762291e-14 and dP/dZfg 1.19209275e-07 | explicit exp-normalize p 9.35762291e-14 and gradient 9.35762291e-14 | analytic p(1-p) 9.35762291e-14
+GPU foreground logit -13 | builtin p 2.26032421e-06 and dP/dZfg 2.26031898e-06 | explicit exp-normalize p 2.26032421e-06 and gradient 2.26031921e-06 | analytic p(1-p) 2.2603191e-06
+GPU foreground logit -1 | builtin p 0.268941432 and dP/dZfg 0.196611941 | explicit exp-normalize p 0.268941432 and gradient 0.196611941 | analytic p(1-p) 0.196611938
+GPU foreground logit 0 | builtin p 0.5 and dP/dZfg 0.25 | explicit exp-normalize p 0.5 and gradient 0.25 | analytic p(1-p) 0.25
+
+Real training batches. Identical pre-forward GPU RNG reset for each objective. Dice-only, combined and alternate parameter gradients.
+initialized empty [001000:1 001000:2 001000:3 001000:4] | ref 0 | predicted foreground sum 56195.22 | Dice 1 / 4.3065614e-11 | combined 0.78587741 / 0.89932305 | alt 0.57175481 / 1.7986461
+initialized mixed [001001:24 001002:29 001000:10 001000:11] | ref 1244 | predicted foreground sum 58081.01 | Dice 0.98357815 / 0.047414048 | combined 0.77093124 / 0.92360972 | alt 0.77093124 / 0.92360972
+initialized one-small-region [002039:19 001000:20 001000:21 001000:22] | ref 15 | predicted foreground sum 56487.83 | Dice 0.99978495 / 0.00037646944 | combined 0.76813245 / 1.0698683 | alt 0.76813245 / 1.0698683
+phase3-epoch4 empty [001000:1 001000:2 001000:3 001000:4] | ref 0 | predicted foreground sum 3.719428 | Dice 0.9999997 / 6.9154633e-05 | combined 0.50001448 / 0.0038572755 | alt 2.9295683e-05 / 0.0076456556
+phase3-epoch4 mixed [001001:24 001002:29 001000:10 001000:11] | ref 1244 | predicted foreground sum 1223.999 | Dice 0.60731965 / 5.233448 | combined 0.3501336 / 3.9888219 | alt 0.3501336 / 3.9888219
+phase3-epoch4 one-small-region [002039:19 001000:20 001000:21 001000:22] | ref 15 | predicted foreground sum 0.8218288 | Dice 0.99999988 / 0.00012386497 | combined 0.50105727 / 0.030296556 | alt 0.50105727 / 0.030296556

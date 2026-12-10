@@ -1,0 +1,13 @@
+MATLAB 24.2.0.2863752 (R2024b) Update 5 | NVIDIA GeForce RTX 3060 Laptop GPU | manifest ccacbc5c7300fc0a7778f520b921010ebfbf53543ec6a23e4909f96104958dad
+Audit of Phase 3 loss, gradient/update loop, constructor, batches and augmentation.
+Shifted log-sum-exp gives categorical CE on both channels and avoids a probability floor. Valid pixels gate all sufficient statistics. Dice uses epsilon 1e-06 and remains mathematically defined for empty labels. Its probability-space derivative is not a parameter-space diagnosis.
+Input is SSCB 256x256x1xB. Background is channel 1 and bladder is channel 2. The network already includes softmax. RAS loader verifies array dimension 1 before any left-right reversal.
+forward uses training mode and updates net.State. predict uses inference mode. Adam iteration starts at one, with new moments each run; learning rates are explicit, with R2024b default betas/epsilon. The constructor uses He initialization in encoder/decoder convolutions, Glorot in the final classifier and zero biases. There are no normalization layer changes.
+Verified Phase 3 issues: clipped-probability CE lost gradient under saturation; later optimizer moments overflowed without clipping. The former GPU FP32 square-and-sum norm can overflow on finite gradients. The earlier loop checked loss after Adam and did not independently verify state extrema each update. These are measured or code-inspected mechanisms. The initial trigger of gradient growth is unresolved.
+Phase 3E preserves architecture, dropout, augmentation, dataset and channel mapping, and checks finite loss, gradients, parameter/moment extrema, and scaled clipping. The alternative changes only entirely negative training batches to full-weight CE. Common validation is unchanged.
+Batch 4 | accelerated/direct-auto loss 0.770931244 / 0.770931244; relative parameter gradient difference 2.662815e-08; probability max difference 0.
+Batch 4 | direct-auto/forward-none loss 0.770931244 / 0.770931661; relative gradient difference 0.0001632366; probability max difference 4.690886e-05.
+Batch 3 | accelerated/direct-auto loss 0.767322898 / 0.767322898; relative parameter gradient difference 4.433419e-08; probability max difference 0.
+Batch 3 | direct-auto/forward-none loss 0.767322898 / 0.767323494; relative gradient difference 0.000207081; probability max difference 6.765127e-05.
+Repeated predict maximum absolute difference 0; train forward with different seeds 0.01533633.
+External dlaccelerate comparisons test matched inputs, state and RNG reset. Any mismatch may involve trace/dropout/kernel execution; it does not identify the onset of divergence.

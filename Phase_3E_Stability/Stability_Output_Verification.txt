@@ -1,0 +1,5 @@
+A | 10 completed epochs, 2680 applied updates, checkpoint states and 100 native case metrics checked.
+B | 10 completed epochs, 2680 applied updates, checkpoint states and 100 native case metrics checked.
+B_seed137 | 10 completed epochs, 2680 applied updates, checkpoint states and 100 native case metrics checked.
+C | 10 completed epochs, 2680 applied updates, checkpoint states and 100 native case metrics checked.
+Matched seed-42 case/slice order and transformed target/support counts verified over all common updates. First foreground batch had matching parameter peak, probability sum, loss and gradient norm. Test files were outside this audit.

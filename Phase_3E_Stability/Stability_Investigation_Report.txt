@@ -1,0 +1,42 @@
+KIB4027 | PHASE 3E U-NET STABILITY INVESTIGATION
+
+Scope: ten-epoch development experiments, all 1,071 training and 351 validation slices, ten original-grid validation references and frozen patient allocation. The held-out test files were outside all experiments.
+The Phase 3 five-epoch clipped pilot reached 0.884627 mean patient Dice in epoch 4 and 0.728883 in epoch 5. The largest logged raw gradient there was 1.72496e+10.
+Phase 3E retained the installed four-stage, 32-filter U-Net, augmentation, dropout, Adam, batch size four, threshold 0.5 and global gradient cap one. Learning rate and the empty-batch objective vary only as listed.
+All runs use the same validation objective, valid-FOV Dice plus log-domain CE. Training loss is an average of the selected mini-batch objective, so a CE-only empty-batch training loss is not directly comparable with the baseline objective.
+
+MEASURED EXPERIMENTS
+Run                 Rate EmptyCE Epochs  Best Dice Final Dice  Late Dice     Late SD   Raw g max   Wall sec
+A                 0.0001       0     10    0.88926    0.00193    0.03302     0.02806   4.925e+26      477.0
+  Best epoch 4: patient Dice 0.88926 +/- 0.06813; IoU 0.80662 +/- 0.10920; common loss 0.068912.
+  Epochs 6–10: minimum Dice 0.00193; mean IoU 0.01713; mean negative-slice FPR 0.43553%. Overall clipped 88.92%; raw >=1e3/1e6/1e9: 1251/1143/983. Status completed.
+B                 0.0001       1     10    0.94357    0.94357    0.88936     0.07468       148.1      445.9
+  Best epoch 10: patient Dice 0.94357 +/- 0.03861; IoU 0.89533 +/- 0.06550; common loss 0.031813.
+  Epochs 6–10: minimum Dice 0.75851; mean IoU 0.81844; mean negative-slice FPR 0.16616%. Overall clipped 62.61%; raw >=1e3/1e6/1e9: 0/0/0. Status completed.
+B_seed137         0.0001       1     10    0.89351    0.89351    0.85887     0.03576       93.88      450.2
+  Best epoch 10: patient Dice 0.89351 +/- 0.10283; IoU 0.81966 +/- 0.14560; common loss 0.055209.
+  Epochs 6–10: minimum Dice 0.81020; mean IoU 0.76836; mean negative-slice FPR 0.23049%. Overall clipped 63.92%; raw >=1e3/1e6/1e9: 0/0/0. Status completed.
+C                  5e-05       0     10    0.89965    0.01830    0.32252     0.40380    1.67e+21      456.9
+  Best epoch 6: patient Dice 0.89965 +/- 0.06596; IoU 0.82322 +/- 0.10430; common loss 0.060461.
+  Epochs 6–10: minimum Dice 0.00000; mean IoU 0.26606; mean negative-slice FPR 0.23596%. Overall clipped 87.72%; raw >=1e3/1e6/1e9: 617/418/257. Status completed.
+Late statistics use all completed epochs from 6 through 10. SD in the late columns describes epoch-to-epoch variation. Per-patient SD is stated with the best epoch.
+
+MECHANISM CHECKS
+For an empty target, Dice loss is S/(S+epsilon), where S is the predicted foreground sum over valid pixels. The direct derivative for any valid p_i is epsilon/(S+epsilon)^2. It becomes 1/epsilon at S=0. This is a probability derivative, and does not specify the actual parameter gradient.
+The installed softmax returned p=0 at foreground logit -1000 and a backward derivative about 1.192e-7 on both CPU and GPU. The explicit exp-normalize reference and analytic expression gave zero at that saturation. The effect can combine with the empty-mask Dice derivative. The training experiments keep the installed network and do not alter CE.
+The log-domain CE retains a nonzero corrective gradient for wrong saturated classes. Phase 3 had separately demonstrated that a probability floor in CE masked that corrective gradient.
+The scaled gradient norm handled finite values of 1e30. Experiment A sustained raw norms far above the FP32 direct-square range while the applied cap kept the saved optimizer states finite. Finite state alone did not indicate useful training.
+The matched-start GPU audit found near agreement for external acceleration versus direct-auto execution. Completely disabling forward acceleration changed the measured gradients slightly on the tested batches. The test does not make a claim about every trace or the exact onset of activation growth.
+
+Replay of the first and highest saved spikes per available reference group.
+Same batch, pre-update weights and reset GPU RNG across differentiation variants. GPU replay need not exactly reproduce the original kernel trace/dropout state.
+A | update 1318 | all-negative | reference 0 | acquired 142128 | logged raw 3.169826e+07 | measured combined 3.169826e+07, alternate 2.493504e-09, Dice 6.339652e+07, CE 2.493504e-09
+A | update 1473 | all-negative | reference 0 | acquired 167632 | logged raw 5.657101e+15 | measured combined 5.657101e+15, alternate 2.915712e-11, Dice 1.13142e+16, CE 2.915712e-11
+C | update 366 | all-negative | reference 0 | acquired 135203 | logged raw 14622 | measured combined 14622, alternate 1.516977e-07, Dice 29244, CE 1.516977e-07
+C | update 2182 | all-negative | reference 0 | acquired 148274 | logged raw 2.600506e+16 | measured combined 2.600506e+16, alternate 1.198966e-09, Dice 5.201012e+16, CE 1.198966e-09
+The replay is a mechanism check. The size of a particular component in these recorded batches is not evidence that it initiated all later divergence.
+
+Confirmed mechanism: Dice accounted for the measured captured all-negative spikes when replayed, and CE-only removed that component. This does not establish that all spikes, all foreground gradients or the initial rise in activation magnitudes have the same cause.
+
+REVIEW DECISION
+Use B in the next monitored run at learning rate 1e-4. Apply cross-entropy alone when an entire batch has no valid bladder pixels and equal-weight Dice plus cross-entropy otherwise. Keep the global gradient cap at 1. Both ten-epoch seeds completed with finite optimizer state and raw norms below 150. Epoch 10 Dice ranged from 0.894 to 0.944 and late validation still varied. Preserve the frozen split and continue to use validation for model selection. Results from two ten-epoch runs leave longer-run stability open. C showed a recurrence at the lower learning rate. B met the pilot stability criteria, so the conditional combined experiment D and optional 1e-5 runs were unnecessary for this phase.
