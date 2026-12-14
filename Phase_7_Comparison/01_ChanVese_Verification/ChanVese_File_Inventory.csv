@@ -1,0 +1,52 @@
+ArchivePathOrArtifact,Role,Bytes,SHA256,MATVariables,Status,Note
+CHAN-VESE/CODE/bladder_chanvese_oneclick.m,MATLAB source,31127,7baa267c82f436c85a60329abf87795411d53dd41dd17e956e58a2ed9a06cde5,,Supplied,Extracted without modification
+CHAN-VESE/CODE/make_test_references.m,MATLAB source,2919,17a35506045d5f6622feee81507c3e85eb49c643672470b1729ab70a5661f1b6,,Supplied,Extracted without modification
+CHAN-VESE/FIGURES/Screenshot 2026-12-10 153743.png,Supplementary screenshot,244482,d3479ecf8dfe559eae286386f52e8f79174318d2b9d05987268043f60e41cc5d,,Supplied,Extracted without modification
+CHAN-VESE/FIGURES/Screenshot 2026-12-10 154429.png,Supplementary screenshot,34120,f819cefb93436b40b0fe698f786b47a9a4745df4435421e6d8f489e665bf1483,,Supplied,Extracted without modification
+CHAN-VESE/FIGURES/Screenshot 2026-12-10 154555.png,Supplementary screenshot,81869,5390ea3f96ade038c1466dbd2ed68effeab3d2893b3ccee9e8b0f0481b5e7370,,Supplied,Extracted without modification
+CHAN-VESE/FIGURES/Screenshot 2026-12-10 155348.png,Supplementary screenshot,33171,2bc89942de373c93283ba029a7002055389e0dae6478b66eb873d6074b3cc349,,Supplied,Extracted without modification
+CHAN-VESE/FIGURES/Screenshot 2026-12-10 155541.png,Supplementary screenshot,1251561,888769bc43f1410d5103d524349098adefe13693efb2c43d78d67784878e9167,,Supplied,Extracted without modification
+CHAN-VESE/FIGURES/Screenshot 2026-12-10 155702.png,Supplementary screenshot,147029,bb35723057f76548bce66b5ec12325b7e8fa5e3fbf5d79f88f674643ec1344da,,Supplied,Extracted without modification
+CHAN-VESE/FIGURES/Screenshot 2026-12-10 155746.png,Supplementary screenshot,167031,48d14ee59326135a7476207a56fd3002412bfb87581aba4cf6e14779813a5a3f,,Supplied,Extracted without modification
+CHAN-VESE/FIGURES/Screenshot 2026-12-10 155901.png,Supplementary screenshot,160281,8aefb2dc40da04fd85f1e509b3558aca18b1c1571fd24ac5845546c8a66737f0,,Supplied,Extracted without modification
+CHAN-VESE/FIGURES/Screenshot 2026-12-10 160041.png,Supplementary screenshot,1094816,2f4520473ecaedcec9f14879af07afb9d1ffa44a7f244435fb4c4f101af904a3,,Supplied,Extracted without modification
+CHAN-VESE/FIGURES/Screenshot 2026-12-10 160053.png,Supplementary screenshot,171834,7ede7c38c4ce1ff560ca6b429150236202a8a3ba46b7ef3fcd899baa5271d6cd,,Supplied,Extracted without modification
+CHAN-VESE/FIGURES/Screenshot 2026-12-10 160245.png,Supplementary screenshot,155747,169fdb1f7c7a4d03f7f4c59be868edb58dc16844b201862705fb5ff3f12fb1f6,,Supplied,Extracted without modification
+CHAN-VESE/FIGURES/Screenshot 2026-12-10 160312.png,Supplementary screenshot,160053,8f2eff86e72a83e1091b69178a1bf91f07cc74cc58bfd00b0beec7ba53291beb,,Supplied,Extracted without modification
+CHAN-VESE/FIGURES/Screenshot 2026-12-10 160330.png,Supplementary screenshot,159355,14579464db7c0d5d02a578475041d5bc2a28fcb8d18e442787061fc469c1e822,,Supplied,Extracted without modification
+CHAN-VESE/FIGURES/Screenshot 2026-12-10 160345.png,Supplementary screenshot,162676,619778cad2dd0e3a95e06f744548be780c18ac6cefb6307f2b68e28e2c3e36d0,,Supplied,Extracted without modification
+CHAN-VESE/FIGURES/Screenshot 2026-12-10 160420.png,Supplementary screenshot,164801,58edfbbfdc6ed5e8a73ee88b0e54d30811e90ba54a037f621da078e8326e0a05,,Supplied,Extracted without modification
+CHAN-VESE/FIGURES/Screenshot 2026-12-10 160433.png,Supplementary screenshot,162062,90968555bc66760bd335046b1b22343643e242d15726d720bfa7ade8d30a3db3,,Supplied,Extracted without modification
+CHAN-VESE/FIGURES/Screenshot 2026-12-10 160711.png,Supplementary screenshot,160825,86707fbe05f7c4ff88f6a28dbfcb1a53096f9c93518c1e3523406cded839da03,,Supplied,Extracted without modification
+CHAN-VESE/FIGURES/Screenshot 2026-12-10 160741.png,Supplementary screenshot,162983,2289be7fc5581c429d9bbe9662af6c56ca18415faf145fc7be91a4a0d108c823,,Supplied,Extracted without modification
+CHAN-VESE/FIGURES/Screenshot 2026-12-10 161038.png,Supplementary screenshot,167705,fa8321e72a24e2be6d558b6b2d1eabfc8f973f62516e3d0a0129d87c79a36d31,,Supplied,Extracted without modification
+CHAN-VESE/FIGURES/Screenshot 2026-12-10 161107.png,Supplementary screenshot,157809,f186985ac82e32dc5cd7a325592d7b2d465c27a53cdaf91932d5358db5f3980f,,Supplied,Extracted without modification
+CHAN-VESE/FIGURES/Screenshot 2026-12-10 170846.png,Supplementary screenshot,73972,b8f064365949038c44174dae89d082bd2c6ee24dc568cd8c3d3f7054e65e18e2,,Supplied,Extracted without modification
+CHAN-VESE/FIGURES/Screenshot 2026-12-10 171459.png,Supplementary screenshot,57633,0200c3cf082fe90d7e6dd6e398513f9d038011401e00bf75d30604d021fa6bf0,,Supplied,Extracted without modification
+CHAN-VESE/FIGURES/Screenshot 2026-12-10 171616.png,Supplementary screenshot,28876,a7041585231af7244f8254e4d9d0aa5dbd8e0e6441e279664d69bc80342cbbd1,,Supplied,Extracted without modification
+CHAN-VESE/FIGURES/Screenshot 2026-12-10 171804.png,Supplementary screenshot,230314,4e7ba47b778563a4cf4d6c0ed15c6d796e9ff0fa46940a1a2d27a617b86ad696,,Supplied,Extracted without modification
+CHAN-VESE/FIGURES/Screenshot 2026-12-10 171820.png,Supplementary screenshot,26794,1deb60e184d32020ef41b8039bd4bd3d7fcccff85d6c019f9a5476faf54eacef,,Supplied,Extracted without modification
+CHAN-VESE/RESULTS/chanvese_frozen_params.mat,Saved experimental input or output,737,a6424ffb2ca670c363b6128640eef0ff6fdfa31756a70ff50247ee2e0b673090,cfg|initBand|pBest,Supplied,Extracted without modification
+CHAN-VESE/RESULTS/chanvese_summary.txt,Historical summary,430,9ce8feb80972a1163ee9a55b746b8b1d8f1a4ee7fa72c79e6ffc9931d50b08f5,,Supplied,Extracted without modification
+CHAN-VESE/RESULTS/chanvese_test_metrics.csv,Historical evaluation,1084,73a03e16886139909144935184a27d8cc4123815ca21f8ec7e0bc337caf0e33a,,Supplied,Extracted without modification
+CHAN-VESE/RESULTS/chanvese_test_predictions.mat,Saved experimental input or output,239502,4e417b86c35f64ed874fedabf68f70b2567934a8fc7f71a966692f8d9427c368,ids|pBest|predOrig,Supplied,Extracted without modification
+CHAN-VESE/RESULTS/fig_error_test.png,Historical result figure,50490,2109661a976c7ff64979e02f80af616cbf7b60ce2925c7ef585284ff54abd291,,Supplied,Extracted without modification
+CHAN-VESE/RESULTS/fig_error_validation.png,Historical result figure,251283,7e93ab8e9788277dda9fdca90ba30770cb5b73294bb09beb461156eae16b254c,,Supplied,Extracted without modification
+CHAN-VESE/RESULTS/fig_metrics.png,Historical result figure,112089,43e5cd29ab45a94ed818de1875daa8c0e5f74f6edb463e0e1989a123ca621fde,,Supplied,Extracted without modification
+CHAN-VESE/RESULTS/fig_three_planes.png,Historical result figure,229654,604a42d41df671063a521551c7432621c63a2a2a1b42c1fac3d1d54b2f80e10f,,Supplied,Extracted without modification
+CHAN-VESE/RESULTS/fig_volume_vs_dice.png,Historical result figure,79827,855dfdb2255e25eb936de4b6ba2964aec875fe2b385d7b64648bc2cf1d21b937,,Supplied,Extracted without modification
+CHAN-VESE/RESULTS/initial_mask_only_test_metrics.csv,Historical evaluation,1002,a22421e5f022195b8ba4f4d809299904f3679ba942257a1099b221f1d1ebb870,,Supplied,Extracted without modification
+CHAN-VESE/RESULTS/parameter_sweep_train.csv,Historical training sweep,501,2adaaac0748556dc7be6047ca4a4aeb99a1ccca5daddd84ef2d8f1aea884d25a,,Supplied,Extracted without modification
+CHAN-VESE/RESULTS/parameter_sweep_train_first.csv,Historical training sweep,952,9cf256f8c74308fa0002fa0d20f1560219723baa20f67ca868b9f5d67debc333,,Supplied,Extracted without modification
+CHAN-VESE/RESULTS/parameter_sweep_train_second.csv,Historical training sweep,484,67d2bf903c1d6be8e95eb525fd5347eac712f6eff4c5bc2814d3130b69b28425,,Supplied,Extracted without modification
+CHAN-VESE/RESULTS/parameter_sweep_train_third.csv,Historical training sweep,501,2adaaac0748556dc7be6047ca4a4aeb99a1ccca5daddd84ef2d8f1aea884d25a,,Supplied,Extracted without modification
+CHAN-VESE/RESULTS/seed_clicks.mat,Saved experimental input or output,811,0af69c5681a1c4bdd3aa5cf7804949dbd4715e17b0e353097e1cb9fd55866c0f,seeds,Supplied,Extracted without modification
+CHAN-VESE/RESULTS/sweep_progress.mat,Saved experimental input or output,592,1101d6e7de2dcca3cda13fcf748be975590c41ef59b5155aea0c35e2e5ca0258,combos|kDone|scoreTrain|startSig|tuneIdx,Supplied,Extracted without modification
+CHAN-VESE-20261213T062716Z-1-001.zip,Source ZIP,6233031,0c35b032bb03639dd7ce180917c6bafe098058d70ceb29c7b2771644add5327d,,Supplied,Original archive
+Historical shared MRI and geometry volumes,Provenance or artifact,NaN,,,Missing,Absent in supplied archive
+Historical preprocessing export and file checksums,Provenance or artifact,NaN,,,Missing,Absent in supplied archive
+Historical per-patient validation predictions and scores,Provenance or artifact,NaN,,,Missing,Absent in supplied archive
+Original elapsed or manual interaction timing logs,Provenance or artifact,NaN,,,Missing,Absent in supplied archive
+Historical initial-only test masks,Provenance or artifact,NaN,,,Missing,Absent in supplied archive
+Historical unprocessed contour masks,Provenance or artifact,NaN,,,Missing,Absent in supplied archive
+Affines embedded in original test predictions,Provenance or artifact,NaN,,,Missing,Absent in supplied archive

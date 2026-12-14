@@ -1,0 +1,53 @@
+CaseID,AxialSlice,Criterion
+001005,1,Matched reference-negative
+001005,27,First positive | Completely missed by Chan–Vese
+001005,28,Largest U-Net reference disagreement | Completely missed by Chan–Vese
+001005,30,Largest Chan–Vese reference disagreement
+001005,32,Largest between-method disagreement
+001005,36,Largest reference area | Last positive
+002010,18,First positive
+002010,24,Largest reference area
+002010,28,Largest between-method disagreement | Largest Chan–Vese reference disagreement | Largest U-Net reference disagreement
+002010,29,Last positive
+002010,30,Matched reference-negative | Most Chan–Vese false-positive pixels on a negative slice | Most U-Net false-positive pixels on a negative slice
+002011,16,First positive
+002011,19,Largest reference area
+002011,20,Largest Chan–Vese reference disagreement
+002011,21,Last positive | Completely missed by Chan–Vese
+002011,23,Largest between-method disagreement | Largest U-Net reference disagreement | Matched reference-negative | Most U-Net false-positive pixels on a negative slice
+002018,18,Matched reference-negative | Most Chan–Vese false-positive pixels on a negative slice
+002018,19,First positive
+002018,33,Largest between-method disagreement | Largest Chan–Vese reference disagreement | Largest U-Net reference disagreement
+002018,39,Largest reference area
+002018,45,Last positive
+002020,23,Matched reference-negative | Most Chan–Vese false-positive pixels on a negative slice | Most U-Net false-positive pixels on a negative slice
+002020,24,First positive
+002020,38,Largest reference area
+002020,44,Largest between-method disagreement
+002020,45,Largest Chan–Vese reference disagreement | Largest U-Net reference disagreement
+002020,46,Last positive
+002029,1,Matched reference-negative
+002029,24,First positive
+002029,25,Largest between-method disagreement | Largest Chan–Vese reference disagreement
+002029,36,Largest reference area | Last positive | Largest U-Net reference disagreement
+002030,1,Matched reference-negative
+002030,22,First positive | Completely missed by Chan–Vese | Completely missed by U-Net
+002030,23,Largest U-Net reference disagreement
+002030,35,Largest reference area
+002030,36,Last positive | Largest between-method disagreement | Largest Chan–Vese reference disagreement
+002034,1,Matched reference-negative | Most U-Net false-positive pixels on a negative slice
+002034,23,First positive
+002034,35,Largest U-Net reference disagreement
+002034,37,Largest between-method disagreement | Largest Chan–Vese reference disagreement
+002034,39,Largest reference area
+002034,43,Last positive
+002040,1,Matched reference-negative
+002040,27,First positive | Completely missed by Chan–Vese | Completely missed by U-Net
+002040,29,Largest between-method disagreement | Largest Chan–Vese reference disagreement | Largest U-Net reference disagreement
+002040,33,Largest reference area
+002040,36,Last positive
+002041,1,Matched reference-negative
+002041,17,First positive | Completely missed by Chan–Vese
+002041,20,Largest Chan–Vese reference disagreement | Largest U-Net reference disagreement
+002041,28,Largest reference area
+002041,36,Last positive | Largest between-method disagreement

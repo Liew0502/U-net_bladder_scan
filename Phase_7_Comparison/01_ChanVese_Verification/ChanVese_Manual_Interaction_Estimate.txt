@@ -1,0 +1,4 @@
+Developer estimates (retrospective): computational segmentation approximately 1–5 s per volume.
+Manual seed selection approximately 15 min for 50 volumes, or about 18 s per patient as a coarse aggregate estimate.
+The source script includes preview confirmation and allows repeat clicks. Individual manual and confirmation times were not recorded.
+This estimate is neither a measured patient-level quantity nor included in benchmark times. Saved clicks supplied initialization.

@@ -1,0 +1,5 @@
+Complete validation set, saved MRI-only clicks. Developer-reported processed-grid Dice 0.818 (rounded).
+Reproduced legacy processed-grid Dice 0.818254666 ± 0.119645111. Difference from reported 0.818: +0.000254666.
+Reproduced valid-FOV processed-grid Dice 0.818254666 ± 0.119645111.
+Reproduced original-grid Dice 0.818332132 ± 0.119506890. The primary comparison uses only original-grid scoring.
+Legacy processed-grid scoring used the raw postprocessing result, before the export support mask. The authoritative validation references were used only after predictions were saved.

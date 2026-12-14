@@ -1,0 +1,6 @@
+Matched ten unique six-character IDs across the frozen split, references, predictions and patient-level tables; all 372 native axial slices included.
+Both methods were rescored using the same reference masks, with matched dimensions, voxel counts and authoritative affine geometry. Independent metric recomputation agreed with both authoritative CSVs.
+All ten reproduced Chan–Vese final masks matched the supplied originals, voxel for voxel. Original supplied affines and historical input hashes are not available.
+Before-and-after hashes match for all 30 frozen U-Net prediction files, both inference configurations, the model and split. Supplied Chan–Vese artifacts, saved validation predictions, shared preprocessing configuration and twenty reproduction packages were checked.
+Synthetic exact signed-rank sign enumeration and tied-rank/zero handling checks passed. Seven Holm-adjusted exploratory analyses and 20,000 paired bootstrap resamples per metric.
+Verified all 372 matched axial panels, 10 contact sheets, 30 individual plane figures and 10 physical-coordinate surface figures. No prediction changes or model selection changes.

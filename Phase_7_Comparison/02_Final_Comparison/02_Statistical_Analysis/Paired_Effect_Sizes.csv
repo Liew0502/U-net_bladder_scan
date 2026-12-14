@@ -1,0 +1,8 @@
+Metric,NonzeroPairs,Wplus_FavoursUNet,Wminus_FavoursChanVese,RankBiserial_FavoursUNet
+Dice,10,46,9,0.672727272727273
+IoU,10,47,8,0.709090909090909
+Sensitivity,10,54,1,0.963636363636364
+Precision,10,22,33,-0.2
+HD95_mm,8,28,8,0.555555555555556
+AbsoluteVolumeError_mL,10,48,7,0.745454545454545
+AbsoluteRelativeVolumeError_pct,10,45,10,0.636363636363636

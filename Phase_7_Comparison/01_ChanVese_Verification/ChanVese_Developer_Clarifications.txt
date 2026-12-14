@@ -1,0 +1,6 @@
+Developer-confirmed: seeds were selected by inspecting MRI and previewing the initial mask, without viewing test annotations.
+The source picker accepts MRI, FOV and training location prior; its code agrees with the account. The original interactive session was not independently observed.
+Developer-confirmed: bladder_chanvese_oneclick.m was used in all three rounds, with Section 6 grids edited manually.
+Historical validation Dice in candidate order: round 1 = 0.769, 0.726, 0.761; round 2 = 0.808, 0.776, 0.789; round 3 = 0.815, 0.803, 0.818. These were Command Window values provided by the developer.
+Developer-confirmed: same shared Phase 2 preprocessing. The archive has no historical MRI input files for a byte comparison.
+Developer-estimated: 1–5 s computational processing per volume and about 15 min for seed selection across 50 scans (~18 s per patient). No controlled operator times were recorded.

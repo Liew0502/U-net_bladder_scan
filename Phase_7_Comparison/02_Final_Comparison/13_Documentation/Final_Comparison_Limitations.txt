@@ -1,0 +1,10 @@
+Ten independent held-out patients. All 50 lecturer-provided cases are from one source institution. The study does not establish cross-institution generalization or clinical validity.
+Automatic 2D supervised U-Net and semi-automatic 3D Chan–Vese differ in dimensionality, operator input and anatomical cleanup.
+Same workstation, different devices (U-Net GPU versus Chan–Vese CPU). The ~18 s operator time is a developer estimate, not measured patient-level timing.
+The developer reported MRI-only seed selection. The original operator session was not independently observed.
+Historical Chan–Vese MRI input hashes and supplied output affine metadata were absent. Current authoritative reproduction geometry was verified and all ten reproduced postprocessed masks matched the supplied masks voxel for voxel.
+002010 and 002011 have unspecified source reference-header units; physical HD95/volume use the Phase 2 millimetre convention. Unitless overlap is unaffected.
+Small terminal bladder regions remained difficult for U-Net. U-Net training stability beyond epoch 20 remains uncertain.
+Tests, effect sizes and bootstrap CIs are exploratory with previously inspected results. Patient-level pairing is used throughout. Confidence intervals are pointwise and unadjusted.
+Signed rank: omit nonfinite pairs per metric and drop differences ≤1e−12 in absolute value as numerical zero. Average tied absolute ranks and enumerate signs exactly. Rank-biserial is (W+−W−)/(W++W−), positive for U-Net advantage. Higher overlap/precision/sensitivity and lower distance/error are favourable.
+Per-metric wins for signed volume errors use distance to zero; reference and predicted volumes alone have no winner. Bootstrap intervals describe raw U-Net minus Chan–Vese means.

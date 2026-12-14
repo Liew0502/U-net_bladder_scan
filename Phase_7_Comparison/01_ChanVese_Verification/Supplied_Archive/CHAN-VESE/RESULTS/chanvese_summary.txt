@@ -1,0 +1,8 @@
+Chan-Vese bladder segmentation - summary
+Semi-automatic start: one click per case | band 0.08 | prior ROI thr 0.05
+Frozen parameters: iterations=25, SmoothFactor=0.00, ContractionBias=-0.20
+Train Dice (processed grid):      0.876 +/- 0.075
+Validation Dice (processed grid): 0.818 +/- 0.120
+TEST Dice (original grid):        0.847 +/- 0.116
+TEST IoU  (original grid):        0.748 +/- 0.161
+Initial mask only, TEST Dice:     0.713

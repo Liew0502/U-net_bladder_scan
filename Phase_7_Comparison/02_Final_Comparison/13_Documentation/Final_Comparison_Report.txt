@@ -1,0 +1,51 @@
+KIB4027 | FINAL PAIRED COMPARISON
+
+Frozen U-Net Experiment F epoch 20 versus the original supplied postprocessed 3D Chan–Vese. Ten held-out patients are the paired units. Patient metrics use the original reference grid.
+
+Dice | U-Net 0.916811 ± 0.131494 | Chan–Vese 0.846600 ± 0.115877
+IoU | U-Net 0.865867 ± 0.178664 | Chan–Vese 0.748490 ± 0.160917
+Sensitivity | U-Net 0.942967 ± 0.059520 | Chan–Vese 0.846133 ± 0.099788
+Precision | U-Net 0.913428 ± 0.182746 | Chan–Vese 0.885943 ± 0.193039
+HD95 (mm) | U-Net 3.959295 ± 5.868244 | Chan–Vese 11.121352 ± 13.366886
+
+Dice mean paired difference +0.070211 (95% percentile bootstrap -0.022478 to 0.166746), 9/10 favoured U-Net. Exact p 0.06445312, Holm p 0.25781250, rank-biserial 0.6727.
+IoU mean difference +0.117377 (95% percentile bootstrap -0.005846 to 0.248652), exact p 0.04882812, Holm p 0.24414062.
+Only sensitivity met adjusted 0.05 (Holm p 0.02734375), an exploratory finding. The Dice and IoU tests did not meet the adjusted criterion. Precision favoured Chan–Vese in 7 patients despite its lower average.
+Significance tests are two-sided exact conditional signed-rank tests on patient differences. Mean CIs use 20,000 paired percentile resamples, seed 20261214. Resampling and tests are exploratory, with only 10 patients and already-inspected results.
+
+SUPPLEMENTARY ABLATION
+Test mean Dice initial 0.712638 ± 0.157272, raw 0.857373 ± 0.110341, postprocessed 0.846600 ± 0.115877.
+Postprocessing reduced Dice in 8/10 test and 10/10 validation cases. Validation raw/final means 0.824086/0.818332.
+On test, cleanup removed 4322 true-positive voxels and added 490, while removing 2270 false positives and adding 7785. Net change: +5515 FP and +3832 FN across ten cases.
+002018 contributed +6289 net false positives after cleanup. 002011 lost 2116 true positives and removed 542 false positives, with Dice 0.857 raw and 0.785 final. These comparisons cover the entire cleanup sequence. Separate morphology-step outputs are unavailable, so individual operations cannot be identified as the cause.
+For context, U-Net minus raw-contour mean Dice is +0.059437. Raw contour remains a supplementary ablation.
+
+DEVELOPMENT AND VALIDATION
+U-Net validation Dice 0.946476 ± 0.035251
+U-Net validation IoU 0.900235 ± 0.061290
+Chan–Vese validation Dice 0.818332 ± 0.119507
+Chan–Vese validation IoU 0.706715 ± 0.156492
+U-Net used supervised training and selected the frozen F checkpoint on validation. Chan–Vese used a training-mask location prior, training sweeps then validation selection. Historical validation shortlist scores are developer-reported, and kept on a separate figure.
+
+REPRESENTATIVE ERRORS
+002011 U-Net | Dice 0.5538 | sensitivity 0.9112, precision 0.3978 | FP 21247 FN 1368 | volume error +10.01 mL | HD95 20.46 mm | highest negative FP slice 23 | peak FP/FN slices 23/20 | missed positive slices 
+002011 Chan–Vese | Dice 0.7852 | sensitivity 0.6929, precision 0.9059 | FP 1109 FN 4731 | volume error -1.82 mL | HD95 4.84 mm | highest negative FP slice NaN | peak FP/FN slices 17/20 | missed positive slices 21
+002018 U-Net | Dice 0.9787 | sensitivity 0.9824, precision 0.9750 | FP 1969 FN 1376 | volume error +1.19 mL | HD95 2.00 mm | highest negative FP slice NaN | peak FP/FN slices 43/20 | missed positive slices 
+002018 Chan–Vese | Dice 0.5893 | sensitivity 0.9948, precision 0.4187 | FP 108110 FN 406 | volume error +215.41 mL | HD95 40.30 mm | highest negative FP slice 18 | peak FP/FN slices 33/30 | missed positive slices 
+002010 U-Net | Dice 0.9325 | sensitivity 0.9627, precision 0.9042 | FP 7892 FN 2886 | volume error +2.52 mL | HD95 3.30 mm | highest negative FP slice 30 | peak FP/FN slices 28/25 | missed positive slices 
+002010 Chan–Vese | Dice 0.9310 | sensitivity 0.9121, precision 0.9507 | FP 3660 FN 6801 | volume error -1.58 mL | HD95 2.50 mm | highest negative FP slice 30 | peak FP/FN slices 30/28 | missed positive slices 
+002034 U-Net | Dice 0.9716 | sensitivity 0.9676, precision 0.9756 | FP 1359 FN 1821 | volume error -0.92 mL | HD95 2.00 mm | highest negative FP slice 1 | peak FP/FN slices 1/35 | missed positive slices 
+002034 Chan–Vese | Dice 0.8339 | sensitivity 0.7258, precision 0.9797 | FP 843 FN 15399 | volume error -29.11 mL | HD95 18.11 mm | highest negative FP slice NaN | peak FP/FN slices 33/37 | missed positive slices 
+002040 U-Net | Dice 0.8753 | sensitivity 0.7866, precision 0.9866 | FP 140 FN 2804 | volume error -5.33 mL | HD95 4.00 mm | highest negative FP slice NaN | peak FP/FN slices 28/29 | missed positive slices 27
+002040 Chan–Vese | Dice 0.8390 | sensitivity 0.7239, precision 0.9976 | FP 23 FN 3627 | volume error -7.21 mL | HD95 4.00 mm | highest negative FP slice NaN | peak FP/FN slices 28/29 | missed positive slices 27
+002020 U-Net | Dice 0.9829 | sensitivity 0.9902, precision 0.9758 | FP 2091 FN 837 | volume error +2.51 mL | HD95 1.41 mm | highest negative FP slice 23 | peak FP/FN slices 45/30 | missed positive slices 
+002020 Chan–Vese | Dice 0.9263 | sensitivity 0.8942, precision 0.9609 | FP 3100 FN 9011 | volume error -11.82 mL | HD95 7.28 mm | highest negative FP slice 23 | peak FP/FN slices 45/41 | missed positive slices 
+002041 U-Net | Dice 0.9726 | sensitivity 0.9710, precision 0.9743 | FP 1402 FN 1585 | volume error -0.37 mL | HD95 2.00 mm | highest negative FP slice NaN | peak FP/FN slices 18/20 | missed positive slices 
+002041 Chan–Vese | Dice 0.9580 | sensitivity 0.9273, precision 0.9908 | FP 470 FN 3973 | volume error -7.01 mL | HD95 2.00 mm | highest negative FP slice NaN | peak FP/FN slices 23/20 | missed positive slices 17
+Case 002018 stages (initial, raw, final): false positives 54822, 101821, 108110; false negatives 5229, 494, 406. These counts show that excess foreground was already present at initialization and grew during evolution and cleanup.
+
+COMPUTATIONAL EFFICIENCY
+U-Net GPU 0.475321 ± 0.206056 s/patient (median 0.406921, range 0.290013–0.881267, total 4.753214).
+Chan–Vese CPU 1.187593 ± 0.538458 s/patient after averaging three repeats (median 1.031647, range 0.655531–2.539818, total 11.875932).
+Same course workstation, different devices. CPU AMD Ryzen 7 5800H with Radeon Graphics; GPU NVIDIA GeForce RTX 3060 Laptop GPU; MATLAB 24.2.0.2863752 (R2024b) Update 5. U-Net model load 3.817084 s, device setup 0.177364 s, warm-up 2.294321 s. Chan–Vese prior construction 1.166418 s and warm-up 3.122992 s.
+Comparable pipeline boundaries include MRI loading, segmentation and final restoration. Setup, prior construction, export and scoring are separate. Chan–Vese manual interaction ~18 s/patient was a developer estimate. CPU U-Net was not benchmarked. This is not a device-matched speed comparison.

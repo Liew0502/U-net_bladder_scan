@@ -1,0 +1,7 @@
+Frozen split SHA-256: ccacbc5c7300fc0a7778f520b921010ebfbf53543ec6a23e4909f96104958dad
+Teammate recorded Train/Validation/Test membership exactly matches the frozen 30/10/10 split.
+Authoritative MRI dimensions 256x256; totals 1071/351/372 axial slices. All 50 seeds are integer, in bounds and inside ValidFOV.
+Authoritative Phase 2 config SHA-256: d5009dd178af5205152a4274726558e610dae248548db13c56a7dc69f4667544. Variant final_1mm_P99p9; axial, nominal 1 mm in-plane and P1–P99.9.
+Every authoritative input hash is recorded. The archive lacks the teammate's historical MRI files, historical preprocessing export and historical input hashes.
+Same preprocessing is developer-confirmed. Absolute historical byte identity and historical per-case input dimensions remain unverified.
+Current masks can be checked against authoritative geometry. The supplied prediction MAT has no output affine metadata; its original-grid affine cannot be independently authenticated.

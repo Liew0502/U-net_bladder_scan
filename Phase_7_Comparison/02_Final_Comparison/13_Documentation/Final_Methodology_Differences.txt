@@ -1,0 +1,5 @@
+Shared preprocessing, frozen patient split, common original-grid metrics and reference files.
+U-Net: supervised 2D axial, automated at inference, Experiment F at epoch 20, channel 2 ≥0.5, valid FOV, no anatomical postprocessing.
+Chan–Vese: training-derived spatial prior and MRI-only manual click; intensity-band initialization; 3D ROI, Gaussian smoothing and 25 iterations at SmoothFactor 0, ContractionBias −0.2; original anatomical cleanup.
+The supplied postprocessed Chan–Vese masks are primary. The exact reproduction supplies the ablation intermediates and supports the geometry checks.
+The study compares complete implemented pipelines. It does not isolate the segmentation algorithms from dimensionality, supervision, initialization or postprocessing.

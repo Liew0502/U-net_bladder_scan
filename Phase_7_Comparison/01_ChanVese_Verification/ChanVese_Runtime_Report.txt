@@ -1,0 +1,7 @@
+CPU-only, MATLAB 24.2.0.2863752 (R2024b) Update 5, CPU AMD Ryzen 7 5800H with Radeon Graphics, available GPU NVIDIA GeForce RTX 3060 Laptop GPU (unused).
+One real-MRI warm-up 3.122992 s. Location-prior construction 1.166418 s, including the training-mask reads; separate development cost.
+Three repeated runs per validation and test patient, all stages exactly repeatable on both grids.
+Test pipeline 1.187593 ± 0.538458 s per patient (median 1.031647, range 0.655531–2.539818); ten patient means total 11.875932 s.
+Primary boundary sums timed MRI loading, seed-based initialization, ROI, smoothing, contour evolution, cleanup, FOV reconstruction and final original-grid restore.
+Reference loading, scoring, export, figures, repeat checking, and supplementary A/B restorations are outside the timer. Manual seed/preview time is not measured.
+Phase 5A U-Net used GPU, 4.753214 s across the test set (0.475321 s/patient). Same broad computational boundary; devices are different. No CPU U-Net benchmark was run.

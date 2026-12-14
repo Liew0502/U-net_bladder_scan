@@ -1,0 +1,9 @@
+Supplied final test predictions are the primary Chan–Vese result, with unchanged source hashes.
+Supplied original-grid Dice 0.846599521 ± 0.115876714, IoU 0.748490399 ± 0.160916623, n=10. Maximum absolute difference against teammate CSV 3.98e-13 over all provided metrics.
+Reproduced final originals exactly match 10/10 supplied masks. Total voxel disagreements 0; largest per case 0. See disagreement CSV.
+Mean reproduced test Dice (initial, raw, final): 0.712638252, 0.857373403, 0.846599521. Evolution change +0.144735151; postprocessing change -0.010773882.
+Mean reproduced validation Dice (initial, raw, final): 0.611327939, 0.824086013, 0.818332132. Evolution change +0.212758074; postprocessing change -0.005753881.
+Outside ValidFOV voxel totals before canonical export: initial 0, inserted contour 0, raw after FOV 0, final legacy cleanup 0. Saved processed stages all zero outside support.
+Supplied MAT contains IDs, parameters and masks only. Its output affine cannot be checked directly. All current grids and benchmark repeats passed checks.
+Reference header units for 002010 and 002011 are unspecified; physical measurements inherit the Phase 2 millimetre convention.
+All 30 frozen U-Net outputs and provenance hashes matched before and after. No Phase 7B paired test was run.
