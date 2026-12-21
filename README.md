@@ -27,7 +27,7 @@ U-Net had higher Dice in 9 of 10 cases. The mean paired Dice difference was +0.0
 | [Phase 4](Phase_4_UNet_Training/README.md) and [Phase 4B](Phase_4B_Refinement/README.md) | Training, validation, refinement, and final checkpoint selection |
 | [Phase 5 inference](Phase_5_UNet_Test/Inference/README.md) and [evaluation](Phase_5_UNet_Test/Evaluation/README.md) | Frozen held-out predictions and original-grid scoring |
 | [Final U-Net results](UNet_Final_Results/README.md) | Architecture, learning curves, visualizations, and MAT segmentation packages for all 50 patients |
-| [Phase 7A · Chan–Vese verification](Phase_7_Comparison/01_ChanVese_Verification/README.md) | Supplied artifacts, reproduction checks, and runtime benchmarks. The [original ZIP](CHAN-VESE-20261213T062716Z-1-001.zip) is at the repository root. |
+| [Phase 7A · Chan–Vese verification](Phase_7_Comparison/01_ChanVese_Verification/README.md) | Supplied artifacts, reproduction checks, and runtime benchmarks. The [latest Chan–Vese ZIP](CHAN-VESE-20261221T083318Z-1-001.zip) is at the repository root. The verification reports use the Phase 7 input snapshot. |
 | [Phase 7B · Paired comparison](Phase_7_Comparison/02_Final_Comparison/README.md) | Paired metrics, statistical analysis, ablation, and visual comparisons for all 372 held-out axial slices |
 
 For report and presentation assets, see the [U-Net figure guide](UNet_Final_Results/08_Documentation/Report_Figure_Selection_Guide.md) and [comparison figure guide](Phase_7_Comparison/02_Final_Comparison/13_Documentation/Report_Figure_Selection_Guide.md).
